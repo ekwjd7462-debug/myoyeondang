@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>묘연당 猫緣堂 · 고양이 도사의 사주 신당</title>
+<meta name="description" content="300년 묵은 고양이 도사 묘담 선생이 정밀 만세력으로 봐주는 오늘의 운세, 사주, 궁합, 택일. 매일 아침 새 점괘가 걸립니다.">
+<meta property="og:title" content="묘연당 猫緣堂 · 고양이 도사의 사주 신당">
+<meta property="og:description" content="삼백 년 묵은 고양이 도사가 네 사주를 봐준다냥. 오늘의 운세 · AI 상담 · 궁합 · 택일">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ekwjd7462-debug.github.io/myoyeondang/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://ekwjd7462-debug.github.io/myoyeondang/og.jpg">
+<meta name="theme-color" content="#10101f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10101f;          /* 먹빛 배경 */
+  --ink2:#181830;
+  --ink3:#20203d;
+  --card:#1d1d38;
+  --line:rgba(232,184,75,.18);
+  --gold:#e8b84b;
+  --gold-dim:#c49a3f;
+  --red:#e0553f;
+  --red-deep:#b23a2c;
+  --ivory:#f3e9d2;
+  --ivory-dim:#bdb49e;
+  --mut:#8d89a6;
+  --wood:#5aa878; --fire:#e0553f; --earth:#c98f3b; --metal:#c8c2b4; --water:#5b8fc9;
+  --serif:'Gowun Batang','Noto Serif KR',serif;
+  --sans:'Noto Sans KR','Pretendard',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:radial-gradient(1200px 800px at 50% -10%, #2a2450 0%, #0b0b16 55%, #050509 100%);
+  font-family:var(--sans); color:var(--ivory);
+  display:flex; align-items:center; justify-content:center; min-height:100vh; padding:18px 0;
+}
+/* ── 폰 프레임 ── */
+#phone{
+  width:min(400px,100vw); height:min(860px,100vh);
+  background:linear-gradient(180deg,var(--ink2),var(--ink));
+  border-radius:38px; position:relative; overflow:hidden;
+  box-shadow:0 0 0 1px rgba(232,184,75,.25), 0 30px 80px rgba(0,0,0,.7), 0 0 120px rgba(224,85,63,.08);
+}
+@media (max-width:420px){ body{padding:0} #phone{border-radius:0; height:100vh} }
+.screen{position:absolute; inset:0; display:none; flex-direction:column; overflow:hidden}
+.screen.on{display:flex}
+/* 은은한 한지 텍스처 */
+.screen::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(255,255,255,.006) 2px 4px)}
+/* ── 공통 ── */
+.serif{font-family:var(--serif)}
+.btn{
+  display:block; width:100%; padding:16px; border:none; border-radius:14px; cursor:pointer;
+  font-family:var(--sans); font-size:16px; font-weight:700; letter-spacing:.02em;
+  background:linear-gradient(135deg,var(--red),var(--red-deep)); color:#fff;
+  box-shadow:0 6px 20px rgba(224,85,63,.35); transition:transform .12s;
+}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent; border:1px solid var(--line); color:var(--gold); box-shadow:none}
+.tag{display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.06em}
+.tag.gold{background:rgba(232,184,75,.14); color:var(--gold); border:1px solid rgba(232,184,75,.35)}
+.tag.red{background:rgba(224,85,63,.14); color:#ff8a76; border:1px solid rgba(224,85,63,.4)}
+.hr-orn{display:flex; align-items:center; gap:10px; color:var(--gold-dim); font-size:11px; letter-spacing:.4em; margin:4px 0}
+.hr-orn::before,.hr-orn::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--line))}
+.hr-orn::after{background:linear-gradient(90deg,var(--line),transparent)}
+
+/* ── 스플래시 ── */
+#scr-splash{align-items:center; justify-content:center; text-align:center; gap:8px;
+  background:radial-gradient(600px 500px at 50% 30%, #2b2352 0%, transparent 60%)}
+#scr-splash .lantern{font-size:40px; animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#scr-splash h1{font-family:var(--serif); font-size:44px; letter-spacing:.18em; color:var(--ivory);
+  text-shadow:0 0 30px rgba(232,184,75,.35)}
+#scr-splash .hanja{color:var(--gold); letter-spacing:.6em; font-size:15px; margin-top:2px}
+#scr-splash p{color:var(--mut); font-size:13px; margin-top:14px; line-height:1.7}
+#scr-splash .door{margin-top:34px; width:78%}
+.catwrap{filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+
+/* ── 인트로 대화 ── */
+#scr-intro{padding:0}
+.intro-stage{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:28px; text-align:center;
+  background:radial-gradient(500px 380px at 50% 22%, rgba(224,85,63,.10), transparent 70%)}
+.intro-bubble{
+  font-family:var(--serif); font-size:18px; line-height:1.85; color:var(--ivory);
+  background:rgba(243,233,210,.05); border:1px solid var(--line); border-radius:18px; padding:20px 22px;
+  min-height:120px; width:100%; display:flex; align-items:center; justify-content:center;
+}
+.intro-hint{color:var(--mut); font-size:12px; animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+
+/* ── 사주 입력 ── */
+#scr-birth{padding:34px 26px; gap:14px; overflow-y:auto}
+#scr-birth h2{font-family:var(--serif); font-size:24px; margin:6px 0 2px}
+#scr-birth .sub{color:var(--mut); font-size:13px; line-height:1.7; margin-bottom:10px}
+.field{margin-bottom:14px}
+.field label{display:block; font-size:12px; color:var(--gold); letter-spacing:.1em; margin-bottom:8px; font-weight:700}
+.field input,.field select{
+  width:100%; padding:14px; border-radius:12px; border:1px solid var(--line);
+  background:var(--ink3); color:var(--ivory); font-size:16px; font-family:var(--sans); appearance:none;
+}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px}
+.pillbar{display:flex; gap:8px}
+.pill{flex:1; text-align:center; padding:13px 0; border-radius:12px; border:1px solid var(--line); background:var(--ink3); color:var(--ivory-dim); font-size:15px; cursor:pointer; transition:.15s}
+.pill.sel{background:rgba(224,85,63,.16); border-color:var(--red); color:#ffb3a5; font-weight:700}
+
+/* ── 점괘 뽑는 중 ── */
+#scr-loading{align-items:center; justify-content:center; gap:20px; text-align:center}
+.orb{width:110px; height:110px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, rgba(232,184,75,.9), rgba(224,85,63,.5) 45%, rgba(30,25,70,.9) 75%);
+  box-shadow:0 0 60px rgba(232,184,75,.4), inset 0 0 40px rgba(0,0,0,.4);
+  animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+#loadmsg{font-family:var(--serif); font-size:16px; color:var(--ivory); min-height:48px; line-height:1.7; padding:0 30px}
+
+/* ── 맛보기 점괘 ── */
+#scr-teaser{padding:30px 24px; overflow-y:auto; gap:14px}
+.teaser-card{border:1px solid rgba(232,184,75,.4); border-radius:18px; padding:22px;
+  background:linear-gradient(160deg, rgba(232,184,75,.08), rgba(224,85,63,.05));}
+.teaser-card h3{font-family:var(--serif); font-size:19px; color:var(--gold); margin-bottom:12px}
+.teaser-card p{font-size:14.5px; line-height:1.9; color:var(--ivory)}
+
+/* ── 메인 앱 ── */
+#scr-app{background:transparent}
+.appbar{display:flex; align-items:center; justify-content:space-between; padding:18px 20px 10px}
+.appbar .date{font-size:12px; color:var(--mut); letter-spacing:.05em}
+.appbar .title{font-family:var(--serif); font-size:19px; letter-spacing:.12em}
+.streak{font-size:12px; color:var(--gold); background:rgba(232,184,75,.1); border:1px solid var(--line); padding:5px 10px; border-radius:999px}
+.pages{flex:1; overflow:hidden; position:relative}
+.page{position:absolute; inset:0; overflow-y:auto; padding:6px 18px 110px; display:none; scrollbar-width:none}
+.page::-webkit-scrollbar{display:none}
+.page.on{display:block}
+.card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-bottom:14px}
+.card h4{font-size:13px; color:var(--gold); letter-spacing:.14em; font-weight:700; margin-bottom:12px}
+.card h4 .r{float:right; color:var(--mut); font-weight:400; letter-spacing:0; font-size:12px; cursor:pointer}
+
+/* 홈: 도사의 한 줄 */
+.oneline{display:flex; gap:14px; align-items:flex-start}
+.oneline .avatar{flex:0 0 58px}
+.oneline .bub{flex:1; background:rgba(243,233,210,.06); border:1px solid var(--line); border-radius:4px 16px 16px 16px; padding:14px 15px;
+  font-family:var(--serif); font-size:15px; line-height:1.85}
+.oneline .bub small{display:block; margin-top:8px; color:var(--mut); font-size:11px; font-family:var(--sans)}
+.sharebtn{margin-top:10px; font-size:12px; color:var(--gold); background:none; border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer}
+
+/* 점수 링 + 카테고리 */
+.scorewrap{display:flex; gap:18px; align-items:center}
+.ring{position:relative; width:118px; height:118px; flex:0 0 118px}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center}
+.ring .num b{font-size:31px; font-family:var(--serif); color:var(--ivory)}
+.ring .num span{font-size:10px; color:var(--mut); letter-spacing:.2em; margin-top:2px}
+.cats{flex:1; display:flex; flex-direction:column; gap:9px}
+.cat{display:flex; align-items:center; gap:8px; font-size:12px}
+.cat .nm{width:38px; color:var(--ivory-dim)}
+.cat .bar{flex:1; height:7px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden}
+.cat .bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--gold-dim),var(--gold))}
+.cat .vl{width:24px; text-align:right; color:var(--gold); font-weight:700}
+
+/* 시간대 흐름 */
+.flowchart{width:100%}
+.flow-lab{display:flex; justify-content:space-between; font-size:10px; color:var(--mut); margin-top:6px}
+.flow-note{margin-top:10px; font-size:12.5px; line-height:1.7; color:var(--ivory-dim)}
+.flow-note b{color:#ff9d8b}
+
+/* 개운법 */
+.lucky{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px}
+.lucky .lk{background:var(--ink3); border:1px solid var(--line); border-radius:14px; padding:13px 8px; text-align:center}
+.lucky .lk .e{font-size:22px}
+.lucky .lk .t{font-size:10px; color:var(--mut); margin-top:6px; letter-spacing:.1em}
+.lucky .lk .v{font-size:13px; font-weight:700; margin-top:3px; color:var(--ivory)}
+
+/* 부적 출석 */
+.bujeok-row{display:flex; justify-content:space-between; gap:6px}
+.bj{flex:1; aspect-ratio:5/7; border-radius:8px; border:1px dashed rgba(232,184,75,.3); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:10px; color:var(--mut); background:rgba(232,184,75,.03); cursor:pointer; position:relative; overflow:hidden}
+.bj .glyph{font-family:var(--serif); font-size:19px; color:transparent}
+.bj.got{border:1px solid rgba(224,85,63,.55); background:linear-gradient(160deg, rgba(224,85,63,.18), rgba(232,184,75,.08))}
+.bj.got .glyph{color:var(--gold); text-shadow:0 0 12px rgba(232,184,75,.5)}
+.bj.today:not(.got){border-color:var(--gold); animation:blink 1.6s infinite}
+.bj .stamp-anim{animation:stampin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampin{0%{transform:scale(2.4) rotate(-18deg); opacity:0}100%{transform:scale(1) rotate(0); opacity:1}}
+.bj-cap{margin-top:10px; font-size:12px; color:var(--ivory-dim); text-align:center}
+.bj-cap b{color:var(--gold)}
+
+/* ── 채팅 ── */
+#pg-chat{display:none; flex-direction:column; padding:0 !important}
+#pg-chat.on{display:flex}
+.chat-head{display:flex; align-items:center; gap:12px; padding:10px 18px 12px; border-bottom:1px solid var(--line)}
+.chat-head .st{font-size:11px; color:#7ec98f}
+.chat-head .nm{font-family:var(--serif); font-size:16px}
+.chatlog{flex:1; overflow-y:auto; padding:16px 16px 8px; display:flex; flex-direction:column; gap:12px; scrollbar-width:none}
+.chatlog::-webkit-scrollbar{display:none}
+.msg{display:flex; gap:10px; max-width:88%}
+.msg .av{flex:0 0 36px; align-self:flex-end}
+.msg .bb{padding:11px 14px; border-radius:16px 16px 16px 4px; background:rgba(243,233,210,.07); border:1px solid var(--line);
+  font-size:14px; line-height:1.8; font-family:var(--serif)}
+.msg.me{align-self:flex-end; flex-direction:row-reverse}
+.msg.me .bb{border-radius:16px 16px 4px 16px; background:rgba(224,85,63,.18); border-color:rgba(224,85,63,.35); font-family:var(--sans); font-size:14px}
+.typing .bb{color:var(--mut); letter-spacing:.3em; font-family:var(--sans)}
+.chips{display:flex; gap:8px; flex-wrap:wrap; padding:10px 16px}
+.chip{border:1px solid var(--line); background:var(--ink3); color:var(--gold); border-radius:999px; padding:9px 14px; font-size:13px; cursor:pointer}
+.chip:active{background:rgba(232,184,75,.15)}
+.chat-input{display:flex; gap:8px; padding:10px 14px calc(14px + 74px)}
+.chat-input input{flex:1; padding:13px 16px; border-radius:999px; border:1px solid var(--line); background:var(--ink3); color:var(--ivory); font-size:14px}
+.chat-input button{width:46px; height:46px; border-radius:50%; border:none; background:linear-gradient(135deg,var(--red),var(--red-deep)); color:#fff; font-size:17px; cursor:pointer}
+/* 결정 괘 리포트 */
+.report{border:1px solid rgba(232,184,75,.45); background:linear-gradient(165deg, rgba(232,184,75,.09), rgba(224,85,63,.05)); border-radius:16px; padding:16px; font-family:var(--sans) !important}
+.report h5{font-family:var(--serif); color:var(--gold); font-size:15px; margin-bottom:10px; letter-spacing:.08em}
+.report .vs{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0}
+.report .vs>div{background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:10px; padding:10px}
+.report .vs b{display:block; font-size:12.5px; color:var(--ivory); margin-bottom:6px}
+.report .vs p{font-size:11.5px; color:var(--ivory-dim); line-height:1.65}
+.report .vs .win{border-color:rgba(224,85,63,.6)}
+.report .fin{font-size:12.5px; line-height:1.75; color:var(--ivory); border-top:1px dashed var(--line); padding-top:10px; margin-top:4px}
+
+/* ── 서고 ── */
+.reco{display:flex; gap:12px; align-items:center; background:linear-gradient(135deg, rgba(224,85,63,.14), rgba(232,184,75,.07)); border:1px solid rgba(224,85,63,.35); border-radius:18px; padding:16px; margin-bottom:16px; cursor:pointer}
+.reco .tx{flex:1}
+.reco .tx small{color:#ff9d8b; font-size:11px; letter-spacing:.1em; font-weight:700}
+.reco .tx b{display:block; font-family:var(--serif); font-size:16px; margin-top:4px; line-height:1.5}
+.shelf{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.book{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 14px; cursor:pointer; transition:transform .12s}
+.book:active{transform:scale(.97)}
+.book .e{font-size:26px}
+.book b{display:block; font-size:14.5px; margin:9px 0 4px; font-family:var(--serif)}
+.book p{font-size:11px; color:var(--mut); line-height:1.55; min-height:34px}
+.book .pr{margin-top:9px; font-size:11.5px; font-weight:700; color:var(--gold)}
+.book .pr.free{color:#7ec98f}
+
+/* ── 택일 캘린더 ── */
+.calhead{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
+.calhead b{font-family:var(--serif); font-size:17px}
+.calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center}
+.calgrid .wd{font-size:10px; color:var(--mut); padding:6px 0}
+.day{aspect-ratio:1; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:13px; cursor:pointer; gap:2px; border:1px solid transparent}
+.day .dot{width:5px; height:5px; border-radius:50%}
+.day.gil .dot{background:var(--gold); box-shadow:0 0 6px var(--gold)}
+.day.hyung .dot{background:var(--red)}
+.day.today{border-color:var(--gold); background:rgba(232,184,75,.08)}
+.day.sel{background:rgba(224,85,63,.2); border-color:var(--red)}
+.day.dim{color:#565272}
+.legend{display:flex; gap:14px; font-size:11px; color:var(--mut); margin-top:10px}
+.legend i{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px}
+.daydetail{margin-top:4px}
+.daydetail .dd-t{font-family:var(--serif); font-size:15px; color:var(--gold); margin-bottom:8px}
+.daydetail p{font-size:13px; line-height:1.8; color:var(--ivory-dim)}
+
+/* ── 내 사주 ── */
+.pillars{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; text-align:center}
+.pil .lab{font-size:10px; color:var(--mut); letter-spacing:.15em; margin-bottom:6px}
+.hanzi{border-radius:12px; padding:10px 4px 8px; margin-bottom:6px; border:1px solid rgba(255,255,255,.09)}
+.hanzi b{display:block; font-size:25px; font-family:var(--serif); line-height:1.15}
+.hanzi span{font-size:10px; opacity:.85}
+.el-목{background:rgba(90,168,120,.16); color:#8fd4ab}
+.el-화{background:rgba(224,85,63,.16); color:#ff9d8b}
+.el-토{background:rgba(201,143,59,.16); color:#e8bd7d}
+.el-금{background:rgba(200,194,180,.14); color:#e3ded1}
+.el-수{background:rgba(91,143,201,.16); color:#9cc3ee}
+.ohaeng{display:flex; flex-direction:column; gap:9px}
+.oh{display:flex; align-items:center; gap:10px; font-size:12px}
+.oh .nm{width:52px; color:var(--ivory-dim)}
+.oh .bar{flex:1; height:9px; border-radius:99px; background:rgba(255,255,255,.06); overflow:hidden}
+.oh .bar i{display:block; height:100%; border-radius:99px}
+.oh .ct{width:20px; text-align:right; font-weight:700}
+.daeun{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
+.daeun::-webkit-scrollbar{display:none}
+.du{flex:0 0 62px; text-align:center; border:1px solid var(--line); border-radius:12px; padding:10px 0; background:var(--ink3)}
+.du.now{border-color:var(--gold); background:rgba(232,184,75,.1); box-shadow:0 0 14px rgba(232,184,75,.15)}
+.du .age{font-size:10px; color:var(--mut)}
+.du b{display:block; font-family:var(--serif); font-size:16px; margin:4px 0}
+.du .th{font-size:10px; color:var(--ivory-dim)}
+.bujeokbook{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.bb-item{aspect-ratio:5/7; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:9.5px}
+.bb-item.own{background:linear-gradient(160deg, rgba(224,85,63,.2), rgba(232,184,75,.1)); border:1px solid rgba(232,184,75,.4); color:var(--ivory)}
+.bb-item.own .g{font-family:var(--serif); font-size:21px; color:var(--gold)}
+.bb-item.lock{border:1px dashed rgba(255,255,255,.12); color:#565272}
+.subs{background:linear-gradient(135deg,#2a1f4d,#3d1f33); border:1px solid rgba(232,184,75,.4); border-radius:18px; padding:20px; text-align:center}
+.subs .t{font-family:var(--serif); font-size:18px; color:var(--gold)}
+.subs p{font-size:12.5px; color:var(--ivory-dim); line-height:1.8; margin:10px 0 14px}
+.subs .price b{font-size:22px; color:var(--ivory)}
+
+/* ── 탭바 ── */
+.tabbar{position:absolute; left:12px; right:12px; bottom:12px; display:flex; background:rgba(16,16,31,.92); backdrop-filter:blur(14px);
+  border:1px solid var(--line); border-radius:20px; padding:8px 6px; z-index:30}
+.tab{flex:1; text-align:center; cursor:pointer; padding:6px 0; border-radius:14px; color:var(--mut); transition:.15s}
+.tab .ic{font-size:19px; display:block}
+.tab .lb{font-size:10px; margin-top:3px; display:block; letter-spacing:.05em}
+.tab.on{color:var(--gold); background:rgba(232,184,75,.09)}
+
+/* ── 모달/토스트 ── */
+.modal-bg{position:absolute; inset:0; background:rgba(5,5,10,.75); backdrop-filter:blur(4px); z-index:40; display:none; align-items:flex-end}
+.modal-bg.on{display:flex}
+.modal{width:100%; max-height:82%; overflow-y:auto; background:var(--ink2); border:1px solid var(--line); border-bottom:none; border-radius:26px 26px 0 0; padding:22px 22px 30px; animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px); opacity:0}to{transform:none; opacity:1}}
+.modal .grab{width:44px; height:4px; border-radius:99px; background:rgba(255,255,255,.18); margin:0 auto 16px}
+#toast{position:absolute; left:50%; bottom:110px; transform:translateX(-50%) translateY(20px); background:rgba(232,184,75,.95); color:#241a05; padding:11px 20px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; transition:.3s; z-index:60; pointer-events:none; white-space:nowrap; box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+/* 공유 카드 */
+.sharecard{background:linear-gradient(165deg,#241d47 0%,#3b1e35 100%); border:1px solid rgba(232,184,75,.5); border-radius:20px; padding:26px 22px; text-align:center; position:relative; overflow:hidden}
+.sharecard::before{content:"猫緣堂"; position:absolute; right:-10px; bottom:-18px; font-family:var(--serif); font-size:64px; color:rgba(232,184,75,.07)}
+.sharecard .d{font-size:11px; color:var(--gold); letter-spacing:.3em}
+.sharecard .q{font-family:var(--serif); font-size:17px; line-height:2; margin:16px 0; color:var(--ivory)}
+.sharecard .s{font-size:11px; color:var(--mut)}
+.paywall{position:relative; margin-top:12px}
+.paywall .blur{filter:blur(5px); user-select:none; font-size:13px; line-height:1.9; color:var(--ivory-dim)}
+.paywall .lock{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px}
+.paywall .lock b{font-size:13px; color:var(--ivory)}
+</style>
+</head>
+<body>
+<div id="phone">
+
+  <!-- ═══ 스플래시 ═══ -->
+  <div class="screen on" id="scr-splash">
+    <div class="lantern">🏮</div>
+    <div class="hanja">猫 緣 堂</div>
+    <h1>묘연당</h1>
+    <p>삼백 년 묵은 고양이 도사가<br>네 사주를 봐주는 신당</p>
+    <div class="catwrap" id="splash-cat" style="margin-top:26px"></div>
+    <button class="btn door" onclick="go('scr-intro'); introStep()">신당 문 열기</button>
+    <p style="font-size:11px; margin-top:10px; color:#565272">오늘 <b id="splash-cnt" style="color:var(--gold-dim)">4,218</b>명이 점괘를 받았습니다</p>
+  </div>
+
+  <!-- ═══ 인트로 ═══ -->
+  <div class="screen" id="scr-intro">
+    <div class="intro-stage" onclick="introStep()">
+      <div class="catwrap" id="intro-cat"></div>
+      <div class="intro-bubble" id="intro-bubble"></div>
+      <div class="intro-hint">화면을 톡, 눌러서 계속</div>
+    </div>
+  </div>
+
+  <!-- ═══ 사주 입력 ═══ -->
+  <div class="screen" id="scr-birth">
+    <div class="hr-orn" style="margin-top:8px">四柱</div>
+    <h2 class="serif">네 사주를 내놓아 보거라</h2>
+    <p class="sub">생년월일시만 있으면 되느니라. 어디 가서 팔지 않을 테니 걱정 말거라. …나는 고양이라 돈 쓸 데도 없다냥.</p>
+    <div class="field"><label>부르는 이름</label><input id="in-name" type="text" placeholder="예) 다혜" value="다혜"></div>
+    <div class="field"><label>생년월일 (양력)</label>
+      <div class="row3">
+        <select id="in-y"></select><select id="in-m"></select><select id="in-d"></select>
+      </div>
+    </div>
+    <div class="field"><label>태어난 시간</label>
+      <div class="row2">
+        <select id="in-h"><option value="-1">모름 (시주 제외)</option></select>
+        <select id="in-min"></select>
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; color:var(--ivory-dim); font-weight:400; letter-spacing:0">
+        <input type="checkbox" id="in-adj" checked style="width:16px; height:16px; accent-color:var(--red)"> 한국에서 태어났어요 (동경시 30분 보정)
+      </label>
+    </div>
+    <div class="field"><label>성별</label>
+      <div class="pillbar">
+        <div class="pill sel" data-g="여" onclick="selGender(this)">여성</div>
+        <div class="pill" data-g="남" onclick="selGender(this)">남성</div>
+      </div>
+    </div>
+    <button class="btn" style="margin-top:8px" onclick="startReading()">묘담 선생께 사주 올리기</button>
+  </div>
+
+  <!-- ═══ 로딩 ═══ -->
+  <div class="screen" id="scr-loading">
+    <div class="orb"></div>
+    <div id="loadmsg">만세력을 펼치는 중…</div>
+  </div>
+
+  <!-- ═══ 맛보기 점괘 ═══ -->
+  <div class="screen" id="scr-teaser">
+    <div class="hr-orn" style="margin-top:20px">첫 점괘</div>
+    <div style="display:flex; justify-content:center" class="catwrap" id="teaser-cat"></div>
+    <div class="teaser-card">
+      <h3 id="teaser-title"></h3>
+      <p id="teaser-body"></p>
+    </div>
+    <button class="btn" onclick="enterApp()">신당으로 들어가기</button>
+    <p style="text-align:center; font-size:11px; color:#565272">매일 아침 7시, 선생의 한 줄 점괘가 도착합니다</p>
+  </div>
+
+  <!-- ═══ 메인 앱 ═══ -->
+  <div class="screen" id="scr-app">
+    <div class="appbar">
+      <div>
+        <div class="date" id="app-date"></div>
+        <div class="title serif">묘연당 <span style="color:var(--gold-dim); font-size:12px">猫緣堂</span></div>
+      </div>
+      <div class="streak" id="streak-el">🔥 1일째 방문</div>
+    </div>
+
+    <div class="pages">
+      <!-- 홈 -->
+      <div class="page on" id="pg-home">
+        <div class="card">
+          <div class="oneline">
+            <div class="avatar" id="home-cat"></div>
+            <div>
+              <div class="bub" id="home-oneline"></div>
+              <button class="sharebtn" onclick="openShare()">🖼 오늘의 한 줄, 카드로 공유</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>오늘의 점수 <span class="r" id="score-day"></span></h4>
+          <div class="scorewrap">
+            <div class="ring">
+              <svg width="118" height="118" viewBox="0 0 118 118">
+                <circle cx="59" cy="59" r="50" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="9"/>
+                <circle id="ring-arc" cx="59" cy="59" r="50" fill="none" stroke="url(#gd)" stroke-width="9" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/>
+                <defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e8b84b"/><stop offset="1" stop-color="#e0553f"/>
+                </linearGradient></defs>
+              </svg>
+              <div class="num"><b id="score-num">·</b><span>총운</span></div>
+            </div>
+            <div class="cats" id="cat-bars"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>시간대별 흐름 <span class="r">자시 → 해시</span></h4>
+          <svg class="flowchart" id="flow-svg" viewBox="0 0 320 90" height="90"></svg>
+          <div class="flow-lab"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>
+          <div class="flow-note" id="flow-note"></div>
+        </div>
+
+        <div class="card">
+          <h4>오늘의 개운법</h4>
+          <div class="lucky" id="lucky-grid"></div>
+        </div>
+
+        <div class="card">
+          <h4>부적 출석첩 <span class="r">7일 = 은부적</span></h4>
+          <div class="bujeok-row" id="bj-row"></div>
+          <div class="bj-cap" id="bj-cap">오늘의 부적을 눌러 받거라. <b>은부적까지 4일</b> 남았느니라.</div>
+        </div>
+      </div>
+
+      <!-- 상담 -->
+      <div class="page" id="pg-chat">
+        <div class="chat-head">
+          <div id="chat-cat"></div>
+          <div>
+            <div class="nm">묘담 선생 <span style="font-size:11px; color:var(--gold-dim)">妙談 · 300세</span></div>
+            <div class="st">● 신당에 계심 · 네 사주를 기억하고 있느니라</div>
+          </div>
+        </div>
+        <div class="chatlog" id="chatlog"></div>
+        <div class="chips" id="chips"></div>
+        <div class="chat-input">
+          <input id="chat-in" type="text" placeholder="고민을 말해 보거라…" onkeydown="if(event.key==='Enter')sendFree()">
+          <button onclick="sendFree()">➤</button>
+        </div>
+      </div>
+
+      <!-- 서고 -->
+      <div class="page" id="pg-lib">
+        <div class="reco" onclick="openBook('신년운세')">
+          <div style="font-size:34px">📕</div>
+          <div class="tx">
+            <small>묘담 선생의 추천</small>
+            <b id="reco-line">병오년 하반기, 네 사주엔 '이동수'가 들었느니라.<br>신년운세부터 펼쳐 보거라.</b>
+          </div>
+        </div>
+        <div class="hr-orn">書庫</div>
+        <div class="shelf" id="shelf"></div>
+      </div>
+
+      <!-- 택일 -->
+      <div class="page" id="pg-cal">
+        <div class="card">
+          <div class="calhead">
+            <b class="serif" id="cal-title"></b>
+            <span class="tag gold">丙午年</span>
+          </div>
+          <div class="calgrid" id="calgrid"></div>
+          <div class="legend">
+            <span><i style="background:var(--gold)"></i>길일</span>
+            <span><i style="background:var(--red)"></i>조심할 날</span>
+            <span><i style="background:transparent; border:1px solid var(--gold)"></i>오늘</span>
+          </div>
+        </div>
+        <div class="card daydetail" id="daydetail">
+          <div class="dd-t" id="dd-t">날짜를 골라 보거라</div>
+          <p id="dd-p">계약, 이사, 면접, 고백… 큰일을 앞뒀다면 날부터 봐야 하느니라.</p>
+          <button class="btn ghost" style="margin-top:12px; padding:12px" onclick="toast('일정에 등록했느니라 🐾')">이 날에 일정 등록하기</button>
+        </div>
+      </div>
+
+      <!-- 내 사주 -->
+      <div class="page" id="pg-my">
+        <div class="card">
+          <h4>원국 命式 <span class="r" id="my-birth"></span></h4>
+          <div class="pillars" id="pillars"></div>
+          <p style="font-size:11.5px; color:var(--mut); margin-top:12px; line-height:1.7" id="ilgan-note"></p>
+        </div>
+        <div class="card">
+          <h4>오행 분포</h4>
+          <div class="ohaeng" id="ohaeng"></div>
+          <p style="font-size:11.5px; color:var(--mut); margin-top:12px; line-height:1.7" id="oh-note"></p>
+        </div>
+        <div class="card">
+          <h4>대운 大運 <span class="r">10년 단위 큰 흐름</span></h4>
+          <div class="daeun" id="daeun"></div>
+        </div>
+        <div class="card">
+          <h4>부적첩</h4>
+          <div class="bujeokbook" id="bjbook"></div>
+        </div>
+        <div class="subs">
+          <div class="t">신당 단골 되기</div>
+          <p>묘담 선생 상담 무제한 · 광고 제거<br>매월 프리미엄 괘 1편 · 단골 전용 다정한 말투</p>
+          <div class="price"><b>₩6,900</b> <span style="font-size:12px; color:var(--mut)">/월 · 첫 7일 무료</span></div>
+          <button class="btn" style="margin-top:14px" onclick="toast('단골 등록은 곧 열리느니라. 조금만 기다리거라 🐾')">단골 시작하기</button>
+        </div>
+        <button class="btn ghost" style="margin-top:2px; padding:12px; font-size:13px" onclick="resetAll()">사주 다시 입력하기</button>
+        <p style="text-align:center; font-size:10px; color:#565272; margin:16px 0 4px">절기·태양 황경 기반 정밀 만세력으로 계산합니다 (한국 출생 동경시 보정 지원)</p>
+      </div>
+    </div>
+
+    <!-- 탭바 -->
+    <div class="tabbar">
+      <div class="tab on" data-pg="pg-home" onclick="tab(this)"><span class="ic">🏮</span><span class="lb">신당</span></div>
+      <div class="tab" data-pg="pg-chat" onclick="tab(this)"><span class="ic">💬</span><span class="lb">상담</span></div>
+      <div class="tab" data-pg="pg-lib" onclick="tab(this)"><span class="ic">📜</span><span class="lb">서고</span></div>
+      <div class="tab" data-pg="pg-cal" onclick="tab(this)"><span class="ic">🗓</span><span class="lb">택일</span></div>
+      <div class="tab" data-pg="pg-my" onclick="tab(this)"><span class="ic">🐾</span><span class="lb">내 사주</span></div>
+    </div>
+  </div>
+
+  <!-- 모달 & 토스트 -->
+  <div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="modal" id="modal-body"></div>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<script>
+/* ═══════════ 유틸 ═══════════ */
+const $=s=>document.querySelector(s);
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on')}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+/* ═══════════ 고양이 SVG ═══════════ */
+function catSVG(size, mood){
+  mood=mood||'calm';
+  const eyes = mood==='wink'
+    ? '<path d="M43 52 q4 3 8 0" stroke="#3a3230" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="69" cy="52" rx="3.4" ry="4.6" fill="#3a3230"/>'
+    : '<ellipse cx="47" cy="52" rx="3.4" ry="4.6" fill="#3a3230"/><ellipse cx="69" cy="52" rx="3.4" ry="4.6" fill="#3a3230"/>';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 116 116">
+    <ellipse cx="58" cy="106" rx="30" ry="6" fill="rgba(0,0,0,.35)"/>
+    <path d="M58 108 q-26 0 -26 -26 q0 -10 6 -16 l40 0 q6 6 6 16 q0 26 -26 26z" fill="#f5efe2"/>
+    <path d="M84 96 q14 -2 12 -16 q-6 4 -10 10" fill="#f5efe2"/>
+    <path d="M30 44 L26 24 L44 34z" fill="#f5efe2"/><path d="M86 44 L90 24 L72 34z" fill="#f5efe2"/>
+    <path d="M32 40 L30 30 L40 36z" fill="#f0c3b5"/><path d="M84 40 L86 30 L76 36z" fill="#f0c3b5"/>
+    <circle cx="58" cy="55" r="27" fill="#f5efe2"/>
+    ${eyes}
+    <path d="M56 60 l2 3 l2 -3z" fill="#e0836f"/>
+    <path d="M58 63 q0 4 -5 5 M58 63 q0 4 5 5" stroke="#3a3230" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <g stroke="#c9bfa8" stroke-width="1.4" stroke-linecap="round">
+      <path d="M28 56 L14 53"/><path d="M28 61 L15 63"/><path d="M88 56 L102 53"/><path d="M88 61 L101 63"/>
+    </g>
+    <path d="M58 4 L78 22 L38 22 Z" fill="#2b2140"/>
+    <rect x="30" y="21" width="56" height="6" rx="3" fill="#2b2140"/>
+    <circle cx="58" cy="13" r="3" fill="#e8b84b"/>
+    <path d="M40 24 q18 8 36 0" stroke="#e8b84b" stroke-width="1.6" fill="none" opacity=".9"/>
+    <path d="M44 84 q14 8 28 0" stroke="#d9cfb8" stroke-width="2" fill="none"/>
+    <circle cx="46" cy="92" r="2" fill="#e0553f"/><circle cx="58" cy="95" r="2" fill="#e8b84b"/><circle cx="70" cy="92" r="2" fill="#e0553f"/>
+  </svg>`;
+}
+$('#splash-cat').innerHTML=catSVG(150);
+$('#intro-cat').innerHTML=catSVG(140);
+$('#teaser-cat').innerHTML=catSVG(110,'wink');
+$('#home-cat').innerHTML=catSVG(58);
+$('#chat-cat').innerHTML=catSVG(44);
+
+/* ═══════════ 정밀 만세력 엔진 ═══════════
+   일주: JDN 기반 (anchor JDN 2458511 정오 = 甲子日)
+   연주/월주: 태양 황경(Meeus 저정밀, 오차 ~0.01°) 절기 경계
+   진태양시: 한국 출생 기본 -30분 보정 */
+const STEM=['갑','을','병','정','무','기','경','신','임','계'];
+const STEM_H=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const STEM_EL=['목','목','화','화','토','토','금','금','수','수'];
+const BR=['자','축','인','묘','진','사','오','미','신','유','술','해'];
+const BR_H=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const BR_EL=['수','토','목','목','토','화','화','토','금','금','토','수'];
+const EL_COLOR={'목':'var(--wood)','화':'var(--fire)','토':'var(--earth)','금':'var(--metal)','수':'var(--water)'};
+const IL_DESC={
+ '갑':'큰 나무의 기운. 곧고 우직하며 꺾이느니 부러지는 성정이니라.',
+ '을':'덩굴과 화초의 기운. 유연하고 끈질겨 어디서든 살아남느니라.',
+ '병':'한낮의 태양. 숨기질 못하고 만인을 비추는 성정이니라.',
+ '정':'촛불과 화롯불. 은근하게 오래 타며 곁을 데우는 사람이니라.',
+ '무':'큰 산의 기운. 듬직하나 한번 정하면 좀처럼 안 움직이느니라.',
+ '기':'기름진 밭의 기운. 품이 넓어 무엇이든 길러내는 성정이니라.',
+ '경':'무쇠와 바위. 결단이 빠르고 의리에 살고 의리에 죽느니라.',
+ '신':'보석과 서리. 예리하고 섬세하여 완벽을 좇는 성정이니라.',
+ '임':'큰 강과 바다. 담는 것이 많고 흐름을 읽는 눈이 밝느니라.',
+ '계':'이슬과 봄비. 조용히 스며들어 결국 바위도 뚫는 성정이니라.'
+};
+let user={name:'다혜', y:1996, m:3, d:14, h:10, min:30, g:'여', adj:true};
+let saju=null;
+
+function hash(...ns){let h=2166136261;const s=ns.join('-');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
+const D2R=Math.PI/180;
+function jdFromUTC(ms){return ms/86400000+2440587.5}
+function sunLongitude(jd){
+  const T=(jd-2451545.0)/36525;
+  const L0=280.46646+36000.76983*T+0.0003032*T*T;
+  const M=(357.52911+35999.05029*T-0.0001537*T*T)*D2R;
+  const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+  const omega=(125.04-1934.136*T)*D2R;
+  let lam=L0+C-0.00569-0.00478*Math.sin(omega);
+  lam%=360;if(lam<0)lam+=360;return lam;
+}
+function solarTermUTC(year,target){
+  const f=ms=>{let d=sunLongitude(jdFromUTC(ms))-target;d=((d+180)%360+360)%360-180;return d};
+  const lo=Date.UTC(year,0,1),hi=Date.UTC(year+1,0,15);
+  let prev=f(lo);
+  for(let ms=lo+86400000;ms<=hi;ms+=86400000){
+    const cur=f(ms);
+    if(prev<0&&cur>=0){let a=ms-86400000,b=ms;for(let i=0;i<40;i++){const m=(a+b)/2;(f(m)<0)?(a=m):(b=m)}return (a+b)/2}
+    prev=cur;
+  }
+  return null;
+}
+function dayGZidx(y,m,d){
+  const jdnNoon=Math.round(jdFromUTC(Date.UTC(y,m-1,d))+0.5);
+  return ((jdnNoon-11)%60+60)%60; /* 0 = 갑자 */
+}
+function calcSaju(u){
+  const adjMin=u.adj===false?0:-30;
+  let birth=new Date(Date.UTC(u.y,u.m-1,u.d,(u.h<0?12:u.h),(u.min||0)));
+  birth=new Date(birth.getTime()+adjMin*60000);
+  const by=birth.getUTCFullYear(),bm=birth.getUTCMonth()+1,bd=birth.getUTCDate(),bh=birth.getUTCHours();
+  const birthUTCms=birth.getTime()-9*3600000; /* 입력은 KST */
+  /* 연주: 입춘 경계 */
+  const ipchun=solarTermUTC(by,315);
+  let sy=by; if(birthUTCms<ipchun)sy=by-1;
+  const ys=((sy-4)%10+10)%10, yb=((sy-4)%12+12)%12;
+  /* 월주: 태양 황경 */
+  const lam=sunLongitude(jdFromUTC(birthUTCms));
+  const mIdx=Math.floor(((((lam-315)%360)+360)%360)/30);
+  const mb=(mIdx+2)%12;
+  const ms=((ys%5)*2+2+mIdx)%10;
+  /* 일주: 23시 이후는 다음날(자시설) */
+  let dy=by,dm=bm,dd=bd;
+  if(u.h>=0&&bh>=23){const nx=new Date(Date.UTC(by,bm-1,bd)+86400000);dy=nx.getUTCFullYear();dm=nx.getUTCMonth()+1;dd=nx.getUTCDate()}
+  const dgz=dayGZidx(dy,dm,dd);
+  const ds=dgz%10, db=dgz%12;
+  /* 시주 */
+  let hs=null,hb=null;
+  if(u.h>=0){hb=Math.floor(((bh+1)%24)/2)%12; hs=((ds%5)*2+hb)%10}
+  const cnt={'목':0,'화':0,'토':0,'금':0,'수':0};
+  [[ys,yb],[ms,mb],[ds,db]].forEach(([s,b])=>{cnt[STEM_EL[s]]++;cnt[BR_EL[b]]++});
+  if(hs!==null){cnt[STEM_EL[hs]]++;cnt[BR_EL[hb]]++}
+  return {ys,yb,ms,mb,ds,db,hs,hb,cnt};
+}
+/* ═══════════ 저장소 (미지원 환경 자동 폴백) ═══════════ */
+const store=(()=>{
+  let mem={};
+  try{localStorage.setItem('__t','1');localStorage.removeItem('__t');
+    return {get:k=>{try{return JSON.parse(localStorage.getItem('myo_'+k))}catch(e){return null}},
+            set:(k,v)=>{try{localStorage.setItem('myo_'+k,JSON.stringify(v))}catch(e){}},
+            del:k=>{try{localStorage.removeItem('myo_'+k)}catch(e){}}};
+  }catch(e){
+    return {get:k=>mem[k]??null,set:(k,v)=>{mem[k]=v},del:k=>{delete mem[k]}};
+  }
+})();
+function dkey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+
+/* ═══════════ 온보딩 ═══════════ */
+const introLines=[
+ '왔느냐.<br>여기는 묘연당, 인연과 운을 다루는 신당이니라.',
+ '나는 <b style="color:var(--gold)">묘담(妙談)</b>.<br>점집 마루 밑에서 삼백 년,<br>사주풀이를 어깨너머로 통달한 몸이니라.',
+ '겁먹지 말거라.<br>듣기 좋은 말만 하는 점쟁이는<br>여기 없으니, 그게 이 집의 장점이니라.',
+ '…그래, 밥은 먹었느냐.<br>아니다. 그건 됐고, 네 사주부터 보자꾸나.'
+];
+let introIdx=0;
+function introStep(){
+  if(introIdx>=introLines.length){go('scr-birth');return}
+  $('#intro-bubble').innerHTML=introLines[introIdx++];
+}
+
+/* 입력 셀렉트 채우기 */
+(function(){
+  const y=$('#in-y'),m=$('#in-m'),d=$('#in-d'),h=$('#in-h');
+  for(let i=2010;i>=1950;i--){y.innerHTML+=`<option ${i===1996?'selected':''}>${i}</option>`}
+  for(let i=1;i<=12;i++){m.innerHTML+=`<option ${i===3?'selected':''}>${i}</option>`}
+  for(let i=1;i<=31;i++){d.innerHTML+=`<option ${i===14?'selected':''}>${i}</option>`}
+  const SIJIN=['자','축','인','묘','진','사','오','미','신','유','술','해'];
+  for(let i=0;i<24;i++){const sj=SIJIN[Math.floor(((i+1)%24)/2)%12];h.innerHTML+=`<option value="${i}" ${i===10?'selected':''}>${i}시 (${sj}시)</option>`}
+  const mn=$('#in-min');
+  for(let i=0;i<60;i+=5){mn.innerHTML+=`<option value="${i}" ${i===30?'selected':''}>${i}분</option>`}
+})();
+function selGender(el){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');user.g=el.dataset.g}
+
+const loadLines=['만세력을 펼치는 중…','네 일주(日柱)를 짚어 보는 중…','오행의 균형을 재는 중…','…잠깐, 목 좀 축이고. 냐암.','됐다. 다 보았느니라.'];
+function startReading(){
+  user.name=$('#in-name').value.trim()||'인간';
+  user.y=+$('#in-y').value; user.m=+$('#in-m').value; user.d=+$('#in-d').value;
+  user.h=+$('#in-h').value; user.min=+$('#in-min').value; user.adj=$('#in-adj').checked;
+  saju=calcSaju(user);
+  store.set('profile',user);
+  go('scr-loading');
+  let i=0;
+  const tick=()=>{
+    $('#loadmsg').textContent=loadLines[i];
+    if(++i<loadLines.length){setTimeout(tick,850)}else{setTimeout(showTeaser,700)}
+  };
+  tick();
+}
+function showTeaser(){
+  const il=STEM[saju.ds];
+  const strongest=Object.entries(saju.cnt).sort((a,b)=>b[1]-a[1])[0];
+  const weakest=Object.entries(saju.cnt).sort((a,b)=>a[1]-b[1])[0];
+  $('#teaser-title').textContent=`${user.name} · ${il}${BR[saju.db]}일주 (${STEM_H[saju.ds]}${BR_H[saju.db]})`;
+  $('#teaser-body').innerHTML=
+   `흠… 일간이 <b style="color:${EL_COLOR[STEM_EL[saju.ds]]}">${il}(${STEM_H[saju.ds]})</b>이로구나. ${IL_DESC[il]}<br><br>`+
+   `사주에 <b style="color:${EL_COLOR[strongest[0]]}">${strongest[0]}(${strongest[1]}개)</b>이 넉넉하고 <b style="color:${EL_COLOR[weakest[0]]}">${weakest[0]}</b>이 목마르니, 이 균형이 네 인생 숙제이니라.<br><br>`+
+   `자세한 건 안에서 마저 얘기하자꾸나. 오늘 운세부터 봐 두었느니라.`;
+  go('scr-teaser');
+}
+function enterApp(){go('scr-app');renderApp();recordVisit()}
+
+/* ═══════════ 메인 렌더 ═══════════ */
+const today=new Date();
+const WD=['일','월','화','수','목','금','토'];
+function renderApp(){
+  const dayIdx=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(1900,0,1))/86400000);
+  const dgz=STEM[(dayIdx+10)%10]+BR[(dayIdx+10)%12];
+  $('#app-date').textContent=`${today.getFullYear()}년 ${today.getMonth()+1}월 ${today.getDate()}일 (${WD[today.getDay()]}) · ${dgz}일`;
+  renderHome(); renderChatInit(); renderLib(); renderCal(); renderMy();
+}
+function rnd(seed,min,max){return min+hash(seed,user.y,user.m,user.d,today.getDate(),today.getMonth())%(max-min+1)}
+
+/* ── 홈 ── */
+const ONELINES=[
+ '오늘 오후 {pk}시 무렵, 말이 씨가 되는 시간이니라. 중요한 말은 오전에 끝내 두거라.',
+ '재물의 문이 살짝 열리는 날이다냥. 다만 남 좋은 일에 먼저 지갑 열지는 말거라.',
+ '귀인이 서쪽에서 오느니라. 오늘 처음 보는 사람에게 유난히 친절해 보거라.',
+ '오늘은 밀어붙이는 날이 아니라 다듬는 날이니라. 서두르면 두 번 일하게 되느니라.'
+];
+function renderHome(){
+  const score=rnd('score',58,94);
+  const pk=rnd('peak',14,17);
+  $('#home-oneline').innerHTML=`"${ONELINES[rnd('ol',0,ONELINES.length-1)].replace('{pk}',pk)}"<small>· 묘담 선생, 오늘 아침의 점괘</small>`;
+  $('#score-day').textContent=`${today.getMonth()+1}월 ${today.getDate()}일 기준`;
+  $('#score-num').textContent=score;
+  setTimeout(()=>{$('#ring-arc').style.transition='stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)';$('#ring-arc').style.strokeDashoffset=314-(314*score/100)},80);
+  const cats=[['애정',rnd('c1',40,98)],['재물',rnd('c2',40,98)],['직장',rnd('c3',40,98)],['건강',rnd('c4',40,98)]];
+  $('#cat-bars').innerHTML=cats.map(([n,v])=>`<div class="cat"><span class="nm">${n}</span><span class="bar"><i style="width:${v}%"></i></span><span class="vl">${v}</span></div>`).join('');
+  /* 시간대 흐름 곡선 */
+  const pts=[];for(let i=0;i<13;i++){pts.push(rnd('f'+i,20,85))}
+  const lo=pts.indexOf(Math.min(...pts)), hi=pts.indexOf(Math.max(...pts));
+  const XY=pts.map((v,i)=>[10+i*25, 82-(v*0.72)]);
+  let path=`M ${XY[0][0]} ${XY[0][1]}`;
+  for(let i=1;i<XY.length;i++){const [x0,y0]=XY[i-1],[x1,y1]=XY[i];path+=` C ${x0+12} ${y0}, ${x1-12} ${y1}, ${x1} ${y1}`}
+  $('#flow-svg').innerHTML=
+   `<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(232,184,75,.35)"/><stop offset="1" stop-color="rgba(232,184,75,0)"/></linearGradient></defs>
+    <path d="${path} L ${XY[12][0]} 90 L 10 90 Z" fill="url(#fg)"/>
+    <path d="${path}" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="${XY[hi][0]}" cy="${XY[hi][1]}" r="4.5" fill="var(--gold)"/>
+    <circle cx="${XY[lo][0]}" cy="${XY[lo][1]}" r="4.5" fill="var(--red)"/>`;
+  $('#flow-note').innerHTML=`가장 좋은 때는 <b style="color:var(--gold)">${hi*2}시 무렵</b>, 조심할 때는 <b>${lo*2}시 무렵</b>이니라. 큰 결정은 좋은 때에 몰아 두거라.`;
+  /* 개운법 */
+  const colors=[['진홍','🟥'],['금빛','🟨'],['쪽빛','🟦'],['먹색','⬛'],['연둣빛','🟩']];
+  const foods=['미역국','유자차','팥죽','두부조림','귤','호두과자'];
+  const dirs=['동쪽','서쪽','남쪽','북쪽','동남쪽','서북쪽'];
+  const c=colors[rnd('lc',0,colors.length-1)],f=foods[rnd('lf',0,foods.length-1)],dr=dirs[rnd('ld',0,dirs.length-1)];
+  $('#lucky-grid').innerHTML=
+   `<div class="lk"><div class="e">${c[1]}</div><div class="t">행운의 색</div><div class="v">${c[0]}</div></div>
+    <div class="lk"><div class="e">🥣</div><div class="t">행운의 음식</div><div class="v">${f}</div></div>
+    <div class="lk"><div class="e">🧭</div><div class="t">길한 방향</div><div class="v">${dr}</div></div>`;
+  /* 부적 출석 (실제 저장) */
+  renderBujeokRow();
+}
+const GLYPHS=['福','財','緣','安','吉','壽','愛'];
+function glyphFor(k){return GLYPHS[hash('g',k)%GLYPHS.length]}
+function stampStreak(){
+  const st=store.get('stamps')||{};let n=0;const d=new Date(today);
+  while(st[dkey(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function renderBujeokRow(){
+  const st=store.get('stamps')||{};
+  let html='';
+  for(let i=6;i>=0;i--){
+    const d=new Date(today);d.setDate(d.getDate()-i);const k=dkey(d);
+    const got=!!st[k], isToday=i===0;
+    html+=`<div class="bj ${got?'got':''} ${isToday&&!got?'today':''}" data-k="${k}" data-t="${isToday?1:0}" onclick="stamp(this)"><span class="glyph">${glyphFor(k)}</span><span>${isToday?'오늘':(d.getMonth()+1)+'/'+d.getDate()}</span></div>`;
+  }
+  $('#bj-row').innerHTML=html;
+  const n=stampStreak();
+  $('#bj-cap').innerHTML=n>=7?'<b>은부적</b>을 이룰 만큼 모였느니라. 장하다냥!':`오늘의 부적을 눌러 받거라. <b>은부적까지 ${7-n}일</b> 남았느니라.`;
+}
+function stamp(el){
+  if(el.classList.contains('got')){toast('이미 받은 부적이니라 🐾');return}
+  if(el.dataset.t!=='1'){toast('지난 날은 되돌릴 수 없느니라, 냥');return}
+  const st=store.get('stamps')||{};st[el.dataset.k]=glyphFor(el.dataset.k);store.set('stamps',st);
+  el.classList.add('got');el.querySelector('.glyph').classList.add('stamp-anim');
+  const n=stampStreak();
+  $('#bj-cap').innerHTML=n>=7?'<b>은부적</b>을 이뤘느니라. 장하다냥!':`오늘의 부적 <b>${glyphFor(el.dataset.k)}</b>을 받았느니라. <b>은부적까지 ${7-n}일!</b>`;
+  toast('발묵 도장, 쾅. 부적을 받았느니라 ✨');
+  renderMy();
+}
+function recordVisit(){
+  let v=store.get('visits')||[];const k=dkey(today);
+  if(!v.includes(k)){v.push(k);if(v.length>400)v=v.slice(-400);store.set('visits',v)}
+  let n=0;const d=new Date(today);
+  while(v.includes(dkey(d))){n++;d.setDate(d.getDate()-1)}
+  const el=$('#streak-el');if(el)el.textContent=n>1?`🔥 ${n}일 연속 방문`:'🔥 1일째 방문';
+}
+
+/* ── 공유 카드 ── */
+function openShare(){
+  const q=$('#home-oneline').querySelector? $('#home-oneline').textContent.split('·')[0].trim() : '';
+  $('#modal-body').innerHTML=`<div class="grab"></div>
+   <div class="sharecard">
+     <div class="d">${today.getFullYear()}.${today.getMonth()+1}.${today.getDate()} · 묘담 선생의 한 줄</div>
+     <div style="margin:14px 0 0">${catSVG(84,'wink')}</div>
+     <div class="q">${q}</div>
+     <div class="s">묘연당 猫緣堂 · 고양이 도사의 사주 신당</div>
+   </div>
+   <button class="btn" style="margin-top:16px" onclick="doShare()">친구에게 공유하기</button>
+   <button class="btn ghost" style="margin-top:8px" onclick="copyShare()">문구 복사하기</button>`;
+  $('#modal-bg').classList.add('on');
+}
+function shareText(){
+  const q=$('#home-oneline').textContent.split('·')[0].replace(/"/g,'').trim();
+  return `🏮 묘담 선생의 오늘의 한 줄\n"${q}"\n\n묘연당 猫緣堂 · 고양이 도사의 사주 신당`;
+}
+function doShare(){
+  const data={title:'묘연당 猫緣堂',text:shareText(),url:location.href};
+  if(navigator.share){navigator.share(data).catch(()=>{})}
+  else copyShare();
+}
+function copyShare(){
+  const t=shareText()+'\n'+location.href;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast('복사했느니라. 붙여넣어 나누거라 🐾')).catch(()=>toast('복사가 막혔구나. 길게 눌러 복사하거라'))}
+  else toast('복사가 막혔구나. 길게 눌러 복사하거라');
+}
+function closeModal(){$('#modal-bg').classList.remove('on')}
+
+/* ── 탭 ── */
+function tab(el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  $('#'+el.dataset.pg).classList.add('on');
+}
+
+/* ═══════════ 상담(채팅) ═══════════ */
+let chatInited=false;
+function renderChatInit(){
+  if(chatInited)return; chatInited=true;
+  addCat(`왔느냐, ${user.name}. 네 ${STEM[saju.ds]}${BR[saju.db]}일주는 이미 다 외워 두었느니라.<br>오늘은 무슨 고민이냐.`);
+  setChips(['요즘 연애운 어때? 🌸','이직할까 말까 고민이야 💼','오늘 컨디션이 왜 이래 😮‍💨']);
+}
+function addMsg(html,me){
+  const d=document.createElement('div');d.className='msg'+(me?' me':'');
+  d.innerHTML=(me?'':`<div class="av">${catSVG(36)}</div>`)+`<div class="bb">${html}</div>`;
+  $('#chatlog').appendChild(d);$('#chatlog').scrollTop=99999;return d;
+}
+function addCat(html){return addMsg(html,false)}
+function addMe(t){return addMsg(esc(t),true)}
+function typing(){const d=addCat('· · ·');d.classList.add('typing');return d}
+function catReply(html,delay,cb){
+  const t=typing();
+  setTimeout(()=>{t.querySelector('.bb').innerHTML=html;t.classList.remove('typing');$('#chatlog').scrollTop=99999;cb&&cb()},delay||1100);
+}
+function setChips(arr,handler){
+  $('#chips').innerHTML=arr.map(c=>`<button class="chip">${c}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{(handler||chipMain)(ch.textContent)});
+}
+function chipMain(t){
+  addMe(t);$('#chips').innerHTML='';
+  if(t.includes('연애')){
+    catReply(`네 사주에 도화(桃花)가 은근히 비치는구나. 올가을 <b style="color:var(--gold)">유(酉)월</b>에 인연 하나가 스치듯 지나가느니라.`,1200,()=>{
+      catReply(`스치게 둘지 붙잡을지는 네 몫이다만… 지난번처럼 연락처만 받고 잠수 타지는 말거라. 다 보인다냥. 🐾`,1600,()=>{
+        setChips(['그 사람 궁합 봐줘 💞','알겠어… 반성 중','이직 고민도 있어 💼']);
+      });
+    });
+  } else if(t.includes('이직')){
+    catReply(`이직이라… 가볍게 답할 일이 아니니라. 몇 가지만 묻자.<br>지금 회사, 몇 해나 다녔느냐?`,1200,()=>{
+      setChips(['3년 넘었어','아직 1년도 안 됐어'],(a)=>{
+        addMe(a);$('#chips').innerHTML='';
+        const long=a.includes('3년');
+        catReply(long?`3년이면 배울 건 다 뽑아먹었겠구나. 마침 네 대운도 '이동'의 길목에 서 있느니라.`:`1년도 안 됐는데 벌써 발이 근질거리느냐. 흠… 자리 탓인지 사주 탓인지 갈라 봐야겠구나.`,1500,()=>{
+          catReply(`좋다. 괘를 뽑아 정리해 주마.<br><br>`+decisionReport(long),2000,()=>{
+            setChips(['고마워 선생님 🙏','더 자세히 보고 싶어','연애운도 궁금해 🌸']);
+          });
+        });
+      });
+    });
+  } else if(t.includes('컨디션')){
+    const weak=Object.entries(saju.cnt).sort((a,b)=>a[1]-b[1])[0][0];
+    catReply(`오늘 일진이 네 사주의 <b style="color:${EL_COLOR[weak]}">${weak}</b> 기운을 눌러서 그러느니라. 몸이 무거운 게 네 게으름 탓만은 아니란 뜻이다냥.`,1300,()=>{
+      catReply(`오늘은 ${weak==='수'?'물을 자주 마시고 일찍 자거라':weak==='화'?'햇볕을 잠깐이라도 쬐거라':weak==='목'?'초록 곁에 앉아 있거라. 화분도 좋으니라':weak==='금'?'흰 옷을 걸치고 방 정리를 해 보거라':'단 것 말고 뜨끈한 국물을 먹거라'}. …나는 이만 낮잠 시간이니 급한 일 있으면 깨우거라.`,1700,()=>{
+        setChips(['고마워 선생님 🙏','연애운 궁금해 🌸','이직 고민 있어 💼']);
+      });
+    });
+  } else if(t.includes('궁합')){
+    catReply(`궁합은 혼자서는 못 보느니라. 상대의 생년월일이 필요하다.<br><br><b style="color:var(--gold)">인연부(引緣符)</b> 링크를 보내 보거라. 상대가 제 사주를 넣으면 둘의 인연 괘가 양쪽 모두에게 열리느니라.`,1400,()=>{
+      const d=addCat(`<button class="btn" style="padding:12px; font-size:14px" onclick="toast('인연부 링크를 복사했느니라 🔗')">💌 인연부 링크 보내기</button>`);
+      setChips(['보냈어!','다음에 할게']);
+    });
+  } else {
+    genericReply();
+  }
+}
+const GENERIC=[
+ `흠… 다 들었느니라. 네 일간이 {il}인 걸 생각하면, 그 고민은 남의 눈치가 팔 할이니라. 네 마음은 이미 답을 알고 있지 않으냐.`,
+ `조급해 말거라. 네 사주 흐름상 지금은 씨 뿌리는 절기이지 거두는 절기가 아니니라. …그나저나 츄르는 안 가져왔느냐.`,
+ `그 일은 {mon}월에 실마리가 풀리느니라. 그때까지는 몸을 낮추고 힘을 아끼거라. 고양이는 뛰기 전에 반드시 웅크리는 법이니라.`
+];
+let genIdx=0;
+function genericReply(){
+  const g=GENERIC[genIdx++%GENERIC.length].replace('{il}',STEM[saju.ds]+'('+STEM_H[saju.ds]+')').replace('{mon}',rnd('gm',8,12));
+  catReply(g,1400,()=>setChips(['맞아… 어떻게 알았어?','연애운 궁금해 🌸','이직 고민 있어 💼']));
+}
+function sendFree(){
+  const v=$('#chat-in').value.trim();if(!v)return;
+  $('#chat-in').value='';addMe(v);$('#chips').innerHTML='';
+  if(v.includes('연애')||v.includes('썸'))chipMain('연애');
+  else if(v.includes('이직')||v.includes('회사')||v.includes('퇴사'))chipMain('이직');
+  else genericReply();
+}
+function decisionReport(longTenure){
+  return `<div class="report">
+   <h5>📜 결정 괘 리포트 · 이직</h5>
+   <div style="font-size:12px; color:var(--ivory-dim); line-height:1.7">${user.name}의 ${STEM[saju.ds]}${BR[saju.db]}일주 + 현재 대운 기준</div>
+   <div class="vs">
+     <div class="${longTenure?'win':''}"><b>떠난다 🕊</b><p>${longTenure?'이동수가 든 해. 연봉보다 "배움의 물길"을 기준 삼으면 길하다.':'절기상 이르다. 옮겨도 같은 고민을 만난다.'}</p></div>
+     <div class="${longTenure?'':'win'}"><b>남는다 🏯</b><p>${longTenure?'안전하나 내년 봄이면 같은 답답함이 다시 찾아온다.':'지금 자리에서 기술 하나를 완성하면 내후년 대운에서 크게 쓰인다.'}</p></div>
+   </div>
+   <div class="fin">🐾 <b>묘담의 결론</b> · ${longTenure?'올해 10~11월(술·해월)에 문이 열리니, 그 전까지는 조용히 칼을 갈거라. 충동 퇴사는 금물이니라.':'최소 내년 입춘까지는 웅크리거라. 웅크림은 후퇴가 아니라 도약의 준비이니라.'}<br><span style="color:var(--mut); font-size:11px">1년 후 시나리오 전체 보기는 신당 단골 전용이니라.</span></div>
+  </div>`;
+}
+
+/* ═══════════ 서고 ═══════════ */
+const BOOKS=[
+ ['📕','2026 병오년 신년운세','불의 말이 달리는 해, 상·하반기 월별 흐름 200쪽','엽전 300'],
+ ['💞','인연부 · 정통 궁합','상대를 초대하면 둘 다 무료로 열리는 인연 괘','무료·초대형'],
+ ['🗝','토정비결','한 해의 길흉을 144괘로 읽는 고전','엽전 100'],
+ ['🎴','묘담 타로 한 장','고양이 도사가 발로(?) 뽑아주는 오늘의 한 장','무료'],
+ ['🌙','꿈해몽 사전','간밤의 꿈, 길몽인지 흉몽인지','무료'],
+ ['⭐','서양 점성술','태양·달·수성, 별들이 말하는 나','엽전 150']
+];
+function renderLib(){
+  $('#shelf').innerHTML=BOOKS.map((b,i)=>`<div class="book" onclick="openBook('${b[1]}')">
+    <span class="e">${b[0]}</span><b>${b[1]}</b><p>${b[2]}</p>
+    <div class="pr ${b[3].includes('무료')?'free':''}">${b[3]}</div></div>`).join('');
+}
+function openBook(t){
+  $('#modal-body').innerHTML=`<div class="grab"></div>
+   <div style="display:flex; gap:12px; align-items:center; margin-bottom:14px">${catSVG(52)}
+     <div><div class="serif" style="font-size:17px">${t}</div><div style="font-size:11px; color:var(--mut); margin-top:3px">묘담 선생 감수 · ${user.name} 맞춤 풀이</div></div></div>
+   <div style="font-family:var(--serif); font-size:14px; line-height:1.95; color:var(--ivory)">
+     "${user.name}, 네 ${STEM[saju.ds]}${BR[saju.db]}일주에게 병오년은 <b style="color:var(--gold)">역마가 움직이는 해</b>이니라. 상반기에 뿌린 씨가 유(酉)월부터 싹을 틔우니…"
+   </div>
+   <div class="paywall">
+     <p class="blur">하반기 재물운은 9월 말 문서운과 함께 크게 들어오며, 특히 계약·이직·이사 중 하나가 10월에 성사될 확률이 높다. 다만 화 기운 과다로 인한 구설수를 조심해야 하는데 그 시기는 정확히…</p>
+     <div class="lock">🔒<b>이어지는 32쪽의 풀이</b>
+       <button class="btn" style="width:auto; padding:11px 22px; font-size:13px" onclick="toast('엽전이 부족하다냥… (프로토타입) 🐾')">엽전 300으로 열기</button>
+       <span style="font-size:11px; color:var(--gold)">신당 단골은 매월 1편 무료</span></div>
+   </div>`;
+  $('#modal-bg').classList.add('on');
+}
+
+/* ═══════════ 택일 캘린더 ═══════════ */
+function renderCal(){
+  const y=today.getFullYear(),m=today.getMonth();
+  $('#cal-title').textContent=`${y}년 ${m+1}월`;
+  const first=new Date(y,m,1).getDay(), last=new Date(y,m+1,0).getDate();
+  let html=WD.map(w=>`<div class="wd">${w}</div>`).join('');
+  for(let i=0;i<first;i++)html+='<div></div>';
+  for(let d=1;d<=last;d++){
+    const h=hash('cal',y,m,d)%10;
+    const cls=h<2?'gil':h<4?'hyung':'';
+    html+=`<div class="day ${cls} ${d===today.getDate()?'today':''}" data-d="${d}" data-c="${cls}" onclick="pickDay(this)"><span>${d}</span><span class="dot"></span></div>`;
+  }
+  $('#calgrid').innerHTML=html;
+}
+function pickDay(el){
+  document.querySelectorAll('.day').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');
+  const d=el.dataset.d,c=el.dataset.c;
+  const gil=['계약·서명에 길한 날이니라. 도장은 오전에 찍거라.','이사·이동에 길하니라. 새 물건 들이기도 좋은 날이다냥.','고백·상견례 같은 인연사에 길하니라. 붉은 것을 몸에 지니거라.'];
+  const hyung=['구설수가 스치는 날이니라. 단체 채팅방에서 손가락을 조심하거라.','금전 문서에 흉하니라. 큰 결제·투자는 하루만 미루거라.','몸이 상하기 쉬운 날이니, 무리한 약속은 줄이거라.'];
+  const norm=['무난한 날이니라. 평소대로 지내면 탈이 없느니라.','반길반흉이니, 오전의 기운이 오후보다 낫느니라.'];
+  const pool=c==='gil'?gil:c==='hyung'?hyung:norm;
+  $('#dd-t').textContent=`${today.getMonth()+1}월 ${d}일 · ${c==='gil'?'길일 ✨':c==='hyung'?'조심할 날 ⚠️':'보통날'}`;
+  $('#dd-p').textContent=pool[hash('dd',d)%pool.length];
+}
+
+/* ═══════════ 내 사주 ═══════════ */
+function renderMy(){
+  const hTxt=user.h>=0?`${user.h}시경`:'시간 모름';
+  $('#my-birth').textContent=`${user.y}.${user.m}.${user.d} · ${hTxt} · ${user.g}`;
+  const pil=(lab,s,b)=>{
+    if(s===null)return `<div class="pil"><div class="lab">${lab}</div><div class="hanzi" style="opacity:.35"><b>?</b><span>모름</span></div><div class="hanzi" style="opacity:.35"><b>?</b><span>모름</span></div></div>`;
+    return `<div class="pil"><div class="lab">${lab}</div>
+      <div class="hanzi el-${STEM_EL[s]}"><b>${STEM_H[s]}</b><span>${STEM[s]}·${STEM_EL[s]}</span></div>
+      <div class="hanzi el-${BR_EL[b]}"><b>${BR_H[b]}</b><span>${BR[b]}·${BR_EL[b]}</span></div></div>`;
+  };
+  $('#pillars').innerHTML=pil('시주 時',saju.hs,saju.hb)+pil('일주 日',saju.ds,saju.db)+pil('월주 月',saju.ms,saju.mb)+pil('연주 年',saju.ys,saju.yb);
+  $('#ilgan-note').innerHTML=`<b style="color:var(--gold)">일간 ${STEM[saju.ds]}(${STEM_H[saju.ds]})</b> · ${IL_DESC[STEM[saju.ds]]}`;
+  const total=Object.values(saju.cnt).reduce((a,b)=>a+b,0);
+  $('#ohaeng').innerHTML=['목','화','토','금','수'].map(e=>{
+    const v=saju.cnt[e];
+    return `<div class="oh"><span class="nm">${e} ${{'목':'木','화':'火','토':'土','금':'金','수':'水'}[e]}</span><span class="bar"><i style="width:${v/total*100}%; background:${EL_COLOR[e]}"></i></span><span class="ct" style="color:${EL_COLOR[e]}">${v}</span></div>`;
+  }).join('');
+  const strongest=Object.entries(saju.cnt).sort((a,b)=>b[1]-a[1])[0];
+  const weakest=Object.entries(saju.cnt).sort((a,b)=>a[1]-b[1])[0];
+  $('#oh-note').innerHTML=`${strongest[0]}이 넉넉하고 <b style="color:${EL_COLOR[weakest[0]]}">${weakest[0]}이 목마른 사주</b>이니라. 부족한 기운은 개운법으로 채우면 되느니, 걱정부터 하지는 말거라.`;
+  /* 대운 */
+  const startAge=rnd('du',1,9);
+  const age=today.getFullYear()-user.y+1;
+  let du='';
+  for(let i=0;i<8;i++){
+    const a=startAge+i*10;
+    const s=(saju.ms+i+1)%10, b=(saju.mb+i+1)%12;
+    const now=age>=a&&age<a+10;
+    du+=`<div class="du ${now?'now':''}"><span class="age">${a}세~</span><b>${STEM_H[s]}${BR_H[b]}</b><span class="th">${STEM_EL[s]}·${BR_EL[b]}${now?' · 지금':''}</span></div>`;
+  }
+  $('#daeun').innerHTML=du;
+  /* 부적첩 */
+  const owned=[['福','복부적'],['財','재물부적'],['緣','인연부적']];
+  $('#bjbook').innerHTML=owned.map(o=>`<div class="bb-item own"><span class="g">${o[0]}</span><span>${o[1]}</span></div>`).join('')
+   +Array.from({length:5},(_,i)=>`<div class="bb-item lock">🔒<span>${['은부적','금부적','도화부적','문서부적','수호부적'][i]}</span></div>`).join('');
+}
+
+/* 스플래시 카운터 살짝 움직이기 */
+setInterval(()=>{const el=$('#splash-cnt');if(el)el.textContent=(4218+Math.floor((Date.now()/3000)%40)).toLocaleString()},3000);
+
+/* ═══════════ 초기화/부팅 ═══════════ */
+function resetAll(){
+  store.del('profile');store.del('stamps');store.del('visits');
+  toast('그래, 처음부터 다시 보자꾸나');
+  setTimeout(()=>location.reload(),700);
+}
+(function boot(){
+  const p=store.get('profile');
+  if(p&&p.y){
+    user=p; if(user.min===undefined)user.min=30;
+    try{saju=calcSaju(user)}catch(e){saju=null}
+    if(saju){go('scr-app');renderApp();recordVisit();return}
+  }
+})();
+/* PWA 서비스워커 (배포 환경에서만) */
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})});
+}
+</script>
+</body>
+</html>

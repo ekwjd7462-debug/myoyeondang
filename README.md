@@ -1,1 +1,10 @@
-# myoyeondang / Korean saju fortune web app
+# 묘연당 猫緣堂
+
+300년 묵은 고양이 도사 '묘담 선생'의 사주 신당 웹앱.
+
+- 오늘의 운세 (일일 점수, 시간대별 흐름, 개운법)
+- 묘담 선생 AI 상담 (시나리오 기반 v1)
+- 궁합 인연부, 운세 서고, 택일 캘린더
+- 정밀 만세력 (절기/태양 황경 기반, 동경시 보정)
+
+Live: https://ekwjd7462-debug.github.io/myoyeondang/

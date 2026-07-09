@@ -1,0 +1,11 @@
+{
+  "name": "묘연당 猫緣堂",
+  "short_name": "묘연당",
+  "description": "300년 묵은 고양이 도사 묘담 선생의 사주 신당. 오늘의 운세, AI 상담, 궁합, 택일.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#10101f",
+  "theme_color": "#10101f",
+  "icons": [{"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}
