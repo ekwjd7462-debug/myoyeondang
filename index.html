@@ -248,6 +248,26 @@ body{
 .book .pr{margin-top:9px; font-size:11.5px; font-weight:700; color:var(--gold)}
 .book .pr.free{color:#7ec98f}
 
+/* 타로 카드 */
+.tarotwrap{display:flex; justify-content:center; padding:10px 0 4px; perspective:900px}
+.tarot{width:150px; height:236px; position:relative; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.3,.9,.3,1); cursor:pointer}
+.tarot.flip{transform:rotateY(180deg)}
+.tarot .f{position:absolute; inset:0; backface-visibility:hidden; border-radius:14px; border:1px solid rgba(232,184,75,.55); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px}
+.tarot .back{background:repeating-linear-gradient(45deg,#241d47 0 12px,#1c1738 12px 24px); }
+.tarot .back .bm{font-family:var(--serif); font-size:30px; color:var(--gold); opacity:.8}
+.tarot .front{transform:rotateY(180deg); background:linear-gradient(170deg,#2a2148,#3b1e35); }
+.tarot .front .sym{font-size:52px; filter:drop-shadow(0 0 14px rgba(232,184,75,.5))}
+.tarot .front .nm{font-family:var(--serif); font-size:17px; color:var(--gold); letter-spacing:.2em}
+.tarot-hint{text-align:center; font-size:11.5px; color:var(--mut); margin-top:8px}
+.tarot-mean{font-family:var(--serif); font-size:14px; line-height:1.9; color:var(--ivory); margin-top:14px; text-align:center; min-height:70px}
+/* 꿈해몽 */
+.dream-in{display:flex; gap:8px; margin-top:12px}
+.dream-in input{flex:1; padding:13px; border-radius:12px; border:1px solid var(--line); background:var(--ink3); color:var(--ivory); font-size:14px}
+/* 일정 있는 날 */
+.day.has-ev{box-shadow:inset 0 -3px 0 var(--gold)}
+.ev-item{display:flex; align-items:center; gap:8px; background:var(--ink3); border:1px solid var(--line); border-radius:10px; padding:9px 12px; margin-top:8px; font-size:13px}
+.ev-item .tp{font-size:11px; color:var(--gold); border:1px solid var(--line); border-radius:999px; padding:2px 8px}
+.ev-item .del{margin-left:auto; color:var(--mut); font-size:11px; cursor:pointer}
 /* ── 택일 캘린더 ── */
 .calhead{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
 .calhead b{font-family:var(--serif); font-size:17px}
@@ -505,7 +525,8 @@ body{
         <div class="card daydetail" id="daydetail">
           <div class="dd-t" id="dd-t">날짜를 골라 보거라</div>
           <p id="dd-p">계약, 이사, 면접, 고백… 큰일을 앞뒀다면 날부터 봐야 하느니라.</p>
-          <button class="btn ghost" style="margin-top:12px; padding:12px" onclick="toast('일정에 등록했느니라 🐾')">이 날에 일정 등록하기</button>
+          <div id="ev-list"></div>
+          <button class="btn ghost" style="margin-top:12px; padding:12px" onclick="openEventModal()">이 날에 일정 등록하기</button>
         </div>
       </div>
 
@@ -920,7 +941,7 @@ let chatInited=false;
 function renderChatInit(){
   if(chatInited)return; chatInited=true;
   addCat(`왔느냐, ${user.name}. 네 ${STEM[saju.ds]}${BR[saju.db]}일주는 이미 다 외워 두었느니라.<br>오늘은 무슨 고민이냐.`);
-  setChips(['요즘 연애운 어때? 🌸','이직할까 말까 고민이야 💼','오늘 컨디션이 왜 이래 😮‍💨']);
+  setChips(['요즘 연애운 어때? 🌸','이직할까 말까 고민이야 💼','올해 재물운 궁금해 💰','요즘 몸이 무거워 🌿']);
 }
 function addMsg(html,me){
   const d=document.createElement('div');d.className='msg'+(me?' me':'');
@@ -958,6 +979,23 @@ function chipMain(t){
         });
       });
     });
+  } else if(t.includes('재물')||t.includes('돈')){
+    const JAE={'목':'토(土)','화':'금(金)','토':'수(水)','금':'목(木)','수':'화(火)'};
+    const jae=JAE[STEM_EL[STEM[saju.ds]==='갑'||STEM[saju.ds]==='을'?saju.ds:saju.ds]]||JAE[STEM_EL[saju.ds]];
+    const m1=rnd('mn1',8,10),m2=rnd('mn2',11,12);
+    catReply(`재물이라… 네 ${STEM[saju.ds]} 일간이 부리는 재물의 기운은 <b style="color:var(--gold)">${JAE[STEM_EL[saju.ds]]}</b>이니라. 이 기운이 움직이는 달에 지갑도 움직이는 법이지.`,1300,()=>{
+      catReply(`올해는 <b style="color:var(--gold)">${m1}월</b>과 <b style="color:var(--gold)">${m2}월</b>, 두 번 물이 들어오는 그림이다. 다만 명심하거라. 들어오는 문보다 <b>새는 구멍</b>이 먼저다. 이번 주에 자동이체와 구독료부터 훑어 보거라. 안 쓰는 것 두엇은 반드시 나온다냥.`,1700,()=>{
+        setChips(['새는 구멍부터 막을게 💪','투자운도 있어?','건강운도 궁금해 🌿']);
+      });
+    });
+  } else if(t.includes('건강')||t.includes('몸')||t.includes('피곤')||t.includes('아프')){
+    const weakEl=Object.entries(saju.cnt).sort((a,b)=>a[1]-b[1])[0][0];
+    const ORGAN={'목':'간과 눈이 먼저 신호를 보내는 명이니라. 화면 보는 시간을 줄이고, 초록 채소를 가까이하거라.','화':'심장과 잠이 먼저 지치는 명이니라. 밤 11시 전에 눕는 것, 그거 하나로 절반은 고쳐지느니라.','토':'위장이 마음을 대신 앓는 명이니라. 끼니를 거르지 말고, 걱정거리는 밥상에 올리지 말거라.','금':'호흡기와 피부가 예민한 명이니라. 건조함이 적이니, 물과 가습을 곁에 두고 아침엔 창부터 열거라.','수':'신장과 순환이 약해 잘 붓는 명이니라. 물을 한 번에 많이 말고 자주 조금씩. 그게 네 보약이니라.'};
+    catReply(`몸이 무거운 데는 다 이유가 있느니라. 네 사주에서 가장 목마른 기운이 <b style="color:${EL_COLOR[weakEl]}">${weakEl}</b>인데, 이 기운이 약한 사람은…`,1300,()=>{
+      catReply(`${ORGAN[weakEl]}<br><br>병원 갈 일은 아니니 겁먹지 말거라. 다만 올해 환절기엔 남들보다 하루 먼저 챙기면 <b>탈 없이 넘어가는 명</b>이니라.`,1800,()=>{
+        setChips(['고마워 선생님 🙏','재물운 궁금해 💰','연애운도 봐줘 🌸']);
+      });
+    });
   } else if(t.includes('컨디션')){
     const weak=Object.entries(saju.cnt).sort((a,b)=>a[1]-b[1])[0][0];
     catReply(`오늘 일진이 네 사주의 <b style="color:${EL_COLOR[weak]}">${weak}</b> 기운을 눌러서 그러느니라. 몸이 무거운 게 네 게으름 탓만은 아니란 뜻이다냥.`,1300,()=>{
@@ -991,6 +1029,8 @@ function sendFree(){
   $('#chat-in').value='';addMe(v);$('#chips').innerHTML='';
   if(v.includes('연애')||v.includes('썸'))chipMain('연애');
   else if(v.includes('이직')||v.includes('회사')||v.includes('퇴사'))chipMain('이직');
+  else if(v.includes('돈')||v.includes('재물')||v.includes('월급')||v.includes('투자'))chipMain('재물');
+  else if(v.includes('건강')||v.includes('아프')||v.includes('피곤')||v.includes('몸'))chipMain('건강');
   else genericReply();
 }
 function decisionReport(longTenure){
@@ -1020,20 +1060,80 @@ function renderLib(){
     <div class="pr ${b[3].includes('무료')?'free':''}">${b[3]}</div></div>`).join('');
 }
 function openBook(t){
-  $('#modal-body').innerHTML=`<div class="grab"></div>
+  const head=sub=>`<div class="grab"></div>
    <div style="display:flex; gap:12px; align-items:center; margin-bottom:14px">${catSVG(52)}
-     <div><div class="serif" style="font-size:17px">${t}</div><div style="font-size:11px; color:var(--mut); margin-top:3px">묘담 선생 감수 · ${user.name} 맞춤 풀이</div></div></div>
-   <div style="font-family:var(--serif); font-size:14px; line-height:1.95; color:var(--ivory)">
-     "${user.name}, 네 ${STEM[saju.ds]}${BR[saju.db]}일주에게 병오년은 <b style="color:var(--gold)">역마가 움직이는 해</b>이니라. 상반기에 뿌린 씨가 유(酉)월부터 싹을 틔우니…"
-   </div>
-   <div class="paywall">
-     <p class="blur">하반기 재물운은 9월 말 문서운과 함께 크게 들어오며, 특히 계약·이직·이사 중 하나가 10월에 성사될 확률이 높다. 다만 화 기운 과다로 인한 구설수를 조심해야 하는데 그 시기는 정확히…</p>
-     <div class="lock">🔒<b>이어지는 32쪽의 풀이</b>
-       <button class="btn" style="width:auto; padding:11px 22px; font-size:13px" onclick="toast('엽전 상점은 곧 열리느니라 🐾')">엽전 300으로 열기</button>
+     <div><div class="serif" style="font-size:17px">${t}</div><div style="font-size:11px; color:var(--mut); margin-top:3px">${sub}</div></div></div>`;
+  const quote=h=>`<div style="font-family:var(--serif); font-size:14px; line-height:1.95; color:var(--ivory); word-break:keep-all">${h}</div>`;
+  const pw=(blur,price)=>`<div class="paywall">
+     <p class="blur">${blur}</p>
+     <div class="lock">🔒<b>이어지는 풀이 전체</b>
+       <button class="btn" style="width:auto; padding:11px 22px; font-size:13px" onclick="toast('엽전 상점은 곧 열리느니라 🐾')">엽전 ${price}으로 열기</button>
        ${(store.get('tickets')||0)>0?`<button class="btn ghost" style="width:auto; padding:10px 20px; font-size:13px" onclick="useTicket()">🧧 은부적으로 열기 (보유 ${store.get('tickets')}장)</button>`:''}
-       <span style="font-size:11px; color:var(--gold)">신당 단골은 매월 1편 무료 · 부적 7장 = 은부적 열람권</span></div>
-   </div>`;
+       <span style="font-size:11px; color:var(--gold)">신당 단골은 매월 1편 무료 · 부적 7장 = 은부적 열람권</span></div></div>`;
+  const strong=Object.entries(saju.cnt).sort((a,b)=>b[1]-a[1])[0];
+  let html='';
+  if(t.includes('신년운세')){
+    html=head(`묘담 선생 감수 · ${user.name} 맞춤 풀이`)
+     +quote(`"${user.name}, 네 ${STEM[saju.ds]}${BR[saju.db]}일주에게 병오년은 <b style='color:var(--gold)'>역마가 움직이는 해</b>이니라. 상반기에 뿌린 씨가 유(酉)월부터 싹을 틔우니…"`)
+     +pw('하반기 재물운은 9월 말 문서운과 함께 크게 들어오며, 특히 계약·이직·이사 중 하나가 10월에 성사될 확률이 높다. 다만 기운 과다로 인한 구설수를 조심해야 하는데 그 시기는 정확히…','300');
+  } else if(t.includes('인연부')){
+    html=head('둘이 함께 여는 인연 괘 · 무료')
+     +quote(`인연부(引緣符)는 혼자서는 못 여는 괘이니라. 궁금한 상대에게 아래 부적 링크를 보내 보거라.<br><br>상대가 제 생년월일을 넣는 순간, <b style='color:var(--gold)'>두 사람의 오행이 서로를 살리는지 누르는지</b>, 인연의 깊이가 양쪽 모두에게 열리느니라. 연인이든 친구든 직장 상사든, 관계의 종류는 가리지 않는다.`)
+     +`<button class="btn" style="margin-top:16px" onclick="doShare()">💌 인연부 링크 보내기</button>
+      <p style="text-align:center; font-size:11px; color:#565272; margin-top:10px">상대가 입력을 마치면 둘 다 무료로 결과를 보느니라</p>`;
+  } else if(t.includes('토정비결')){
+    const gua=rnd('tj',1,144);
+    html=head(`144괘 중 ${user.name}의 올해 괘 · 제${gua}괘`)
+     +quote(`토정 선생의 144괘 가운데 네게 떨어진 괘는 <b style='color:var(--gold)'>제${gua}괘</b>이니라.<br><br>"${['마른 나무에 봄이 오니 꽃이 필 자리부터 살펴라','달이 구름을 벗어나니 감췄던 재주가 드러난다','우물을 깊이 파니 늦게야 단물이 솟는다','바람이 돛을 미니 노 젓는 수고를 덜리라'][gua%4]}."<br><br>이 괘가 네 사주와 만나면…`)
+     +pw('정월부터 섣달까지 월별 풀이가 이어진다. 특히 이 괘를 받은 사람은 문서와 말조심이 한 해의 열쇠인데, 그 이유는 괘의 하반부에 있으니…','100');
+  } else if(t.includes('타로')){
+    const cards=[['🌕','달','숨겨진 것이 드러나는 카드니라. 애매하던 관계, 미뤄둔 결정에 곧 답이 오는 중이다.'],
+     ['⭐','별','희망의 카드다냥. 멀게만 보이던 목표가 사실 손 닿는 거리에 있느니라.'],
+     ['☀️','태양','기운이 차오르는 카드니라. 오늘 시작한 일은 유난히 잘 풀리는 그림이다.'],
+     ['🎡','운명의 수레바퀴','판이 도는 카드이니라. 지금의 답답함은 바퀴가 올라가기 직전이라는 뜻이다.'],
+     ['💞','연인','마음이 오가는 카드다냥. 표현하지 않으면 없던 일이 되니, 오늘은 말로 하거라.'],
+     ['🏮','은둔자','혼자의 시간이 약이 되는 카드니라. 오늘은 사람보다 등불 하나가 낫다.'],
+     ['🐅','힘','부드러움이 이기는 카드이니라. 밀어붙이지 말고 달래서 얻거라.'],
+     ['🌩','탑','흔들려야 단단해지는 카드니라. 무너지는 건 낡은 것뿐, 너는 아니니라.']];
+    const c=cards[rnd('tarot'+dkey(today),0,cards.length-1)];
+    html=head('묘담 선생이 발로(?) 뽑은 오늘의 한 장 · 무료')
+     +`<div class="tarotwrap"><div class="tarot" id="tarot" onclick="flipTarot()">
+        <div class="f back"><div class="bm">猫</div><div style="font-size:11px; color:var(--gold-dim); letter-spacing:.3em">妙談 TAROT</div></div>
+        <div class="f front"><div class="sym">${c[0]}</div><div class="nm">${c[1]}</div></div>
+      </div></div>
+      <div class="tarot-hint" id="tarot-hint">카드를 눌러 뒤집어 보거라</div>
+      <div class="tarot-mean" id="tarot-mean"></div>`;
+    window.__tarotMean=c[2];
+  } else if(t.includes('꿈해몽')){
+    html=head('간밤의 꿈, 길몽인지 흉몽인지 · 무료')
+     +quote('꿈에 나온 것을 한 단어로 말해 보거라. 뱀, 물, 불, 이빨, 고양이… 무엇이든 좋다.')
+     +`<div class="dream-in"><input id="dream-q" type="text" placeholder="예) 뱀, 물, 이빨" onkeydown="if(event.key==='Enter')readDream()"><button class="btn" style="width:auto; padding:0 18px" onclick="readDream()">풀이</button></div>
+      <div class="tarot-mean" id="dream-out" style="text-align:left; min-height:40px"></div>`;
+  } else if(t.includes('점성술')){
+    const zs=[['염소자리',1,20],['물병자리',2,19],['물고기자리',3,21],['양자리',4,20],['황소자리',5,21],['쌍둥이자리',6,22],['게자리',7,23],['사자자리',8,23],['처녀자리',9,24],['천칭자리',10,23],['전갈자리',11,23],['사수자리',12,22],['염소자리',13,32]];
+    let zi=0; for(let i=0;i<zs.length;i++){if(user.m*100+user.d < zs[i][1]*100+zs[i][2]){zi=i;break}}
+    const zname=zs[zi][0];
+    const ztrait={'양자리':'앞장서는 별이니라. 서두름이 재능이자 약점이다.','황소자리':'버티는 별이니라. 느려도 결국 가장 멀리 간다.','쌍둥이자리':'말과 재치의 별이니라. 두 마음이 드는 건 천성이다.','게자리':'품는 별이니라. 겉껍질은 단단하나 속은 다 젖어 있다.','사자자리':'무대의 별이니라. 박수가 없으면 시드는 꽃이다.','처녀자리':'다듬는 별이니라. 완벽하려다 시작을 놓치지 말거라.','천칭자리':'저울의 별이니라. 남 편들다 네 접시가 기운다.','전갈자리':'깊이의 별이니라. 한번 문 것은 놓지 않는다.','사수자리':'떠나는 별이니라. 묶어두면 병이 나는 명이다.','염소자리':'오르는 별이니라. 정상 말고는 눈에 안 들어온다.','물병자리':'남다른 별이니라. 이해받기보다 앞서가는 쪽이다.','물고기자리':'꿈꾸는 별이니라. 현실의 둑이 자주 넘친다.'}[zname];
+    html=head(`태양별자리 ${zname} · ${user.m}월 ${user.d}일생`)
+     +quote(`서양의 별로 보면 너는 <b style='color:var(--gold)'>${zname}</b>. ${ztrait}<br><br>동양의 ${STEM[saju.ds]} 일간과 이 별이 만나면…`)
+     +pw('사주의 오행과 별자리 원소(불·흙·바람·물)가 겹치는 지점에서 네 성격의 모순이 풀린다. 달별 자리와 수성 역행 시기까지 겹쳐 보면 올해 고백과 계약의 최적일은…','150');
+  }
+  $('#modal-body').innerHTML=html;
   $('#modal-bg').classList.add('on');
+}
+function flipTarot(){
+  const el=$('#tarot'); if(el.classList.contains('flip'))return;
+  el.classList.add('flip');
+  $('#tarot-hint').textContent='';
+  setTimeout(()=>{$('#tarot-mean').textContent=window.__tarotMean},600);
+}
+const DREAMS={'뱀':'길몽이니라. 뱀은 재물과 지혜의 사자다. 굵고 클수록 들어오는 복도 크니, 오늘 들어오는 제안을 흘려듣지 말거라.','물':'맑았느냐 흐렸느냐가 갈림길이니라. 맑은 물은 재물과 마음의 정화, 흐린 물은 근심이다. 흐렸다면 이번 주 약속을 하나 줄이거라.','불':'크게 번질수록 길몽이니라. 불은 일어나는 운이다. 다만 연기만 자욱했다면 소문을 조심하거라.','이빨':'빠지는 꿈은 변화의 신호이니라. 아프지 않게 빠졌다면 묵은 인연이 정리되는 것이니 두려워 말거라.','돈':'꿈에서 돈을 받으면 실제론 나갈 일이, 주면 들어올 일이 생기는 법이니라. 거꾸로 읽는 게 요령이다.','고양이':'허허, 영물이 다녀갔구나. 직감이 날카로워지는 시기이니, 오늘만큼은 머리보다 촉을 믿거라.','죽':'죽음 꿈은 최고의 길몽이니라. 낡은 나를 벗는 것이니, 새 시작을 겁내지 말거라.','시험':'준비 안 된 시험 꿈은 마음의 숙제가 남았다는 뜻이니라. 미뤄둔 그 일, 네가 뭔지 이미 알지 않느냐.','쫓':'쫓기는 꿈은 피하고 있는 일이 있다는 것이니라. 돌아서서 마주 보면 생각보다 작은 놈이다.','집':'집을 얻거나 넓히는 꿈은 그릇이 커지는 길몽이니라. 이사수나 승진수가 함께 오기도 한다.','아기':'새 시작과 결실의 길몽이니라. 품에 안았다면 더할 나위 없다.','차':'운전이 순조로우면 인생 방향이 맞다는 뜻, 브레이크가 안 들으면 과속 중이라는 경고이니라.'};
+function readDream(){
+  const q=$('#dream-q').value.trim();
+  if(!q){toast('꿈에 나온 것을 적어 보거라');return}
+  let ans=null;
+  for(const k in DREAMS){if(q.includes(k)){ans=DREAMS[k];break}}
+  $('#dream-out').innerHTML=ans||`흠… "${esc(q)}"이라. 흔치 않은 꿈이로구나. 꿈은 본디 상징이니, 그것이 네게 어떤 감정이었는지가 열쇠이니라. 반가웠다면 길몽, 두려웠다면 마음이 보내는 경고다. 자세한 건 상담에서 마저 풀어 주마.`;
 }
 function useTicket(){
   const tk=store.get('tickets')||0;
@@ -1062,19 +1162,61 @@ function renderCal(){
   for(let d=1;d<=last;d++){
     const h=hash('cal',y,m,d)%10;
     const cls=h<2?'gil':h<4?'hyung':'';
-    html+=`<div class="day ${cls} ${d===today.getDate()?'today':''}" data-d="${d}" data-c="${cls}" onclick="pickDay(this)"><span>${d}</span><span class="dot"></span></div>`;
+    const hasEv=((store.get('events')||{})[`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`]||[]).length>0;
+    html+=`<div class="day ${cls} ${d===today.getDate()?'today':''} ${hasEv?'has-ev':''}" data-d="${d}" data-c="${cls}" onclick="pickDay(this)"><span>${d}</span><span class="dot"></span></div>`;
   }
   $('#calgrid').innerHTML=html;
 }
+let selDay=null, selDayCls='';
+function evKey(d){return `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
 function pickDay(el){
   document.querySelectorAll('.day').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');
   const d=el.dataset.d,c=el.dataset.c;
+  selDay=d; selDayCls=c;
+  renderEvList();
   const gil=['계약·서명에 길한 날이니라. 도장은 오전에 찍거라.','이사·이동에 길하니라. 새 물건 들이기도 좋은 날이다냥.','고백·상견례 같은 인연사에 길하니라. 붉은 것을 몸에 지니거라.'];
   const hyung=['구설수가 스치는 날이니라. 단체 채팅방에서 손가락을 조심하거라.','금전 문서에 흉하니라. 큰 결제·투자는 하루만 미루거라.','몸이 상하기 쉬운 날이니, 무리한 약속은 줄이거라.'];
   const norm=['무난한 날이니라. 평소대로 지내면 탈이 없느니라.','반길반흉이니, 오전의 기운이 오후보다 낫느니라.'];
   const pool=c==='gil'?gil:c==='hyung'?hyung:norm;
   $('#dd-t').textContent=`${today.getMonth()+1}월 ${d}일 · ${c==='gil'?'길일 ✨':c==='hyung'?'조심할 날 ⚠️':'보통날'}`;
   $('#dd-p').textContent=pool[hash('dd',d)%pool.length];
+}
+function renderEvList(){
+  const evs=(store.get('events')||{})[evKey(selDay)]||[];
+  $('#ev-list').innerHTML=evs.map((e,i)=>`<div class="ev-item"><span>🗓 ${esc(e.n)}</span><span class="tp">${e.t}</span><span class="del" onclick="delEvent(${i})">지우기</span></div>`).join('');
+}
+function delEvent(i){
+  const all=store.get('events')||{}; (all[evKey(selDay)]||[]).splice(i,1);
+  if(all[evKey(selDay)]&&!all[evKey(selDay)].length)delete all[evKey(selDay)];
+  store.set('events',all); renderCal(); reselectDay(); toast('지웠느니라');
+}
+function reselectDay(){
+  const el=document.querySelector(`.day[data-d="${selDay}"]`); if(el)pickDay(el);
+}
+function openEventModal(){
+  if(!selDay){toast('날짜를 먼저 골라 보거라');return}
+  const advice=selDayCls==='gil'?'길일이니 마음 놓고 잡거라.':selDayCls==='hyung'?'조심할 날이니, 되도록 다른 날로 옮기는 게 좋겠구나.':'무난한 날이니라.';
+  $('#modal-body').innerHTML=`<div class="grab"></div>
+   <div style="display:flex; gap:12px; align-items:center; margin-bottom:6px">${catSVG(52)}
+     <div><div class="serif" style="font-size:17px">${today.getMonth()+1}월 ${selDay}일 일정 등록</div>
+     <div style="font-size:11.5px; color:var(--mut); margin-top:3px">${advice}</div></div></div>
+   <div class="field" style="margin-top:14px"><label>무슨 일정이냐</label>
+     <input id="ev-name" type="text" placeholder="예) 전세 계약, 최종 면접, 소개팅" maxlength="30"></div>
+   <div class="field"><label>일정 종류</label>
+     <select id="ev-type"><option>계약·문서</option><option>이사·이동</option><option>면접·시험</option><option>만남·고백</option><option>병원·건강</option><option>여행</option><option>기타</option></select></div>
+   <button class="btn" onclick="saveEvent()">등록하고 그날 운세 지켜보기</button>
+   <p style="text-align:center; font-size:11px; color:#565272; margin-top:10px">등록한 날이 달력에 금색 밑줄로 표시되느니라</p>`;
+  $('#modal-bg').classList.add('on');
+}
+function saveEvent(){
+  const n=$('#ev-name').value.trim();
+  if(!n){toast('일정 이름부터 적어 보거라');return}
+  const t=$('#ev-type').value;
+  const all=store.get('events')||{};
+  (all[evKey(selDay)]=all[evKey(selDay)]||[]).push({n,t});
+  store.set('events',all);
+  closeModal(); renderCal(); reselectDay();
+  toast(selDayCls==='hyung'?'등록했느니라. 그날은 유독 조심하거라':'등록했느니라. 길한 기운을 모아 두마 🐾');
 }
 
 /* ═══════════ 내 사주 ═══════════ */
