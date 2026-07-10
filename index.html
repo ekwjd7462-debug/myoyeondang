@@ -13,7 +13,8 @@
 <meta property="og:image" content="https://ekwjd7462-debug.github.io/myoyeondang/og.jpg">
 <meta name="theme-color" content="#10101f">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +36,7 @@
   --sans:'Noto Sans KR','Pretendard',sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,button,input,select{word-break:keep-all; overflow-wrap:break-word}
 html,body{height:100%}
 body{
   background:radial-gradient(1200px 800px at 50% -10%, #2a2450 0%, #0b0b16 55%, #050509 100%);
@@ -87,8 +89,9 @@ body{
 #scr-intro{padding:0}
 .intro-stage{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:28px; text-align:center;
   background:radial-gradient(500px 380px at 50% 22%, rgba(224,85,63,.10), transparent 70%)}
+.intro-bubble span{word-break:keep-all; text-wrap:balance}
 .intro-bubble{
-  font-family:var(--serif); font-size:18px; line-height:1.85; color:var(--ivory);
+  font-family:var(--serif); font-size:17.5px; line-height:1.85; color:var(--ivory);
   background:rgba(243,233,210,.05); border:1px solid var(--line); border-radius:18px; padding:20px 22px;
   min-height:120px; width:100%; display:flex; align-items:center; justify-content:center;
 }
@@ -122,6 +125,17 @@ body{
 #loadmsg{font-family:var(--serif); font-size:16px; color:var(--ivory); min-height:48px; line-height:1.7; padding:0 30px}
 
 /* ── 맛보기 점괘 ── */
+.tz{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
+.tz-label{font-size:11px; letter-spacing:.22em; color:var(--gold); font-weight:700; margin-bottom:9px}
+.tz-label small{color:var(--mut); letter-spacing:0; font-weight:400; margin-left:6px}
+.minigz{display:flex; gap:7px; justify-content:center; margin:4px 0 2px}
+.minigz .gz{display:flex; flex-direction:column; gap:3px; align-items:center}
+.minigz .gz i{font-style:normal; font-family:var(--serif); font-size:21px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; border:1px solid rgba(255,255,255,.08)}
+.minigz .gz em{font-style:normal; font-size:9.5px; color:var(--mut); letter-spacing:.12em}
+.tz-quote{font-family:var(--serif); font-size:14.5px; line-height:1.95; color:var(--ivory); word-break:keep-all}
+.tz-quote b{color:var(--gold)}
+.tz-hook{text-align:center; font-family:var(--serif); font-size:13.5px; color:var(--ivory-dim); line-height:1.9; padding:2px 8px}
 #scr-teaser{padding:30px 24px; overflow-y:auto; gap:14px}
 .teaser-card{border:1px solid rgba(232,184,75,.4); border-radius:18px; padding:22px;
   background:linear-gradient(160deg, rgba(232,184,75,.08), rgba(224,85,63,.05));}
@@ -438,7 +452,7 @@ body{
         </div>
 
         <div class="card">
-          <h4>부적 출석첩 <span class="r">7일 = 은부적</span></h4>
+          <h4>부적 출석첩 <span class="r">7장 = 은부적 1장</span></h4>
           <div class="bujeok-row" id="bj-row"></div>
           <div class="bj-cap" id="bj-cap">오늘의 부적을 눌러 받거라. <b>은부적까지 4일</b> 남았느니라.</div>
         </div>
@@ -658,10 +672,10 @@ function dkey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,
 
 /* ═══════════ 온보딩 ═══════════ */
 const introLines=[
- '왔느냐.<br>여기는 묘연당, 인연과 운을 다루는 신당이니라.',
- '나는 <b style="color:var(--gold)">묘담(妙談)</b>.<br>점집 마루 밑에서 삼백 년,<br>사주풀이를 어깨너머로 통달한 몸이니라.',
- '겁먹지 말거라.<br>듣기 좋은 말만 하는 점쟁이는<br>여기 없으니, 그게 이 집의 장점이니라.',
- '…그래, 밥은 먹었느냐.<br>아니다. 그건 됐고, 네 사주부터 보자꾸나.'
+ '왔느냐. 여기는 묘연당, 인연과 운을 다루는 신당이니라.',
+ '나는 <b style="color:var(--gold)">묘담(妙談)</b>. 점집 마루 밑에서 삼백 년, 사주풀이를 어깨너머로 통달한 몸이니라.',
+ '미리 말해두마. 듣기 좋은 말만 하는 점쟁이는 이 집에 없다. 그게 묘연당이 삼백 년 버틴 비결이니라.',
+ '…그래, 밥은 먹었느냐. 아니다, 그건 됐고. 네 사주부터 내놓아 보거라.'
 ];
 let introIdx=0;
 function introStep(){
@@ -700,13 +714,66 @@ function startReading(){
 }
 function showTeaser(){
   const il=STEM[saju.ds];
-  const strongest=Object.entries(saju.cnt).sort((a,b)=>b[1]-a[1])[0];
-  const weakest=Object.entries(saju.cnt).sort((a,b)=>a[1]-b[1])[0];
-  $('#teaser-title').textContent=`${user.name} · ${il}${BR[saju.db]}일주 (${STEM_H[saju.ds]}${BR_H[saju.db]})`;
-  $('#teaser-body').innerHTML=
-   `흠… 일간이 <b style="color:${EL_COLOR[STEM_EL[saju.ds]]}">${il}(${STEM_H[saju.ds]})</b>이로구나. ${IL_DESC[il]}<br><br>`+
-   `사주에 <b style="color:${EL_COLOR[strongest[0]]}">${strongest[0]}(${strongest[1]}개)</b>이 넉넉하고 <b style="color:${EL_COLOR[weakest[0]]}">${weakest[0]}</b>이 목마르니, 이 균형이 네 인생 숙제이니라.<br><br>`+
-   `자세한 건 안에서 마저 얘기하자꾸나. 오늘 운세부터 봐 두었느니라.`;
+  const sorted=Object.entries(saju.cnt).sort((a,b)=>b[1]-a[1]);
+  const strong=sorted[0], weak=sorted[sorted.length-1];
+  const OUT={
+   '갑':'남들 눈에 너는 방향을 정해주는 사람이니라. 다들 눈치만 볼 때 먼저 입을 여는 쪽, 기대게 되는 쪽. 든든하다는 말을 참 많이 듣고 살았을 것이다.',
+   '을':'어디에 데려다 놓아도 사흘이면 스며드는 사람이니라. 모난 데 없이 싹싹하고, 누구와도 척지지 않는 처세의 달인으로 보인다.',
+   '병':'네가 들어서는 순간 공기가 한 톤 밝아지느니라. 웃음이 크고, 표정을 못 숨기고, 자리에 있으면 있는 티가 확실히 나는 사람이다.',
+   '정':'조용한데 따뜻한 사람. 큰소리 한 번 내는 법이 없는데도 주변이 너를 편해하고, 남들 고민 상담이 유독 너에게로 모이느니라.',
+   '무':'산처럼 미덥다는 소리를 듣는 사람이니라. 감정이 겉으로 잘 안 드러나, 어른스럽다 듬직하다는 평이 늘 따라다닌다.',
+   '기':'품이 넓어 뭐든 받아주는 사람으로 보이느니라. 화 잘 안 내고 잘 챙겨주어, 곁에 있으면 마음이 놓인다는 말을 듣는 쪽이다.',
+   '경':'똑 부러진다는 말을 달고 사는 사람이니라. 아닌 건 아니라 말할 줄 알고, 일 처리가 시원시원해서 맡기면 끝을 본다는 인상이다.',
+   '신':'빈틈없이 정갈한 사람으로 보이느니라. 말씨도 물건도 깔끔하고, 어딘가 함부로 대하기 어려운 기품이 있다는 소리를 듣는다.',
+   '임':'그릇이 크다는 인상을 주는 사람이니라. 웬만한 일에는 놀라지 않고 품는 폭이 넓어, 큰일일수록 사람들이 너부터 찾는다.',
+   '계':'차분하고 순한 인상이니라. 있는 듯 없는 듯한데 이상하게 오래 기억에 남고, 남들의 비밀 이야기가 유독 너에게 모인다.'};
+  const INN={
+   '갑':'꺾이는 게 죽기보다 싫어서, 이길 수 없는 판은 아예 벌이지 않지 않느냐. 나를 인정해주지 않는 사람 앞에서는 싸우는 대신 조용히 마음을 접는다. 부러질지언정 굽히기 싫은 것, 그게 네 나무의 천성이니라.',
+   '을':'눈치가 백단이라 손해 볼 자리는 소리 없이 피해 가고, 웃으며 넘긴 말을 집에 와서 몇 번이고 곱씹지. 그리고 한 번 마음을 닫은 사람에게는, 겉으론 웃어도 두 번 다시 속을 내주지 않는다.',
+   '병':'그 밝음이 꺼지는 순간은 아무에게도 안 보여주지 않느냐. 혼자가 되면 급격히 어두워지고, 서운한 말은 그 자리에서 못 하고 밤에 혼자 되감는다. 해는 제일 밝을 때 그림자도 제일 짙은 법이니라.',
+   '정':'속에는 남몰래 등급표가 있지 않느냐. 다정하다고 다 같은 다정함이 아니라, 선을 넘은 사람은 티 나지 않게 한 칸씩 밀어낸다. 촛불은 원래 아무나 못 만지게 하는 법이니라.',
+   '무':'변화가 두려운 게 아니라, 마음 줄 곳을 바꾸는 일이 싫은 것이니라. 무뚝뚝해 보여도 한 번 정을 준 사람 일이라면 밤에 혼자 걱정하는 쪽이 너다.',
+   '기':'다 받아주는 척했지만 사실 하나도 잊지 않았지. 서운했던 일들이 마음 밭에 차곡차곡 묻혀 있다가 어느 날 한꺼번에 싹을 틔우는 것이니라. 네 침묵은 용서가 아니라 기록이다.',
+   '경':'미련 없이 끊어낸 것처럼 굴어놓고, 밤에 혼자 되감기하는 게 너 아니냐. 칼같이 구는 건 차가워서가 아니라 상처받기 전에 먼저 선을 긋는 버릇이니라.',
+   '신':'남에게는 관대한 척해도 저 자신에게는 백 점 아니면 영 점이지 않느냐. 완벽하게 해낼 자신이 없으면 시작 자체를 미루는 버릇, 지금 뜨끔했을 것이다.',
+   '임':'결정 직전에 꼭 한 바퀴를 더 돌지 않느냐. 생각이 많아서가 아니라 전부를 걸기 전에 바닥까지 재보는 것. 그리고 속마음 전부를 본 사람은 사실 아직 아무도 없다.',
+   '계':'무섭게 다 보고 있지 않느냐. 누가 빈말을 하는지, 누가 나를 이용하려 드는지 다 알면서 모르는 척 넘어가 주는 것. 순해서가 아니라 이미 조용히 판단이 끝난 것이니라.'};
+  const HABIT={
+   '화+':'급한 성미 숨기느라 애쓰는데, 닫힘 버튼 연타하는 손가락이 이미 다 말해주고 있느니라.',
+   '화-':'시작 전에 몸이 잘 안 데워져 미루는 버릇이 있지. 게으른 게 아니라 불이 목마른 사주라 그런 것이니라.',
+   '수+':'생각이 생각을 물고 새벽까지 가는 날이 잦지 않느냐. 예민한 게 아니라 물이 넘치는 것이니라.',
+   '수-':'융통성 없다는 말, 들어봤을 테지. 물이 부족해 그런 것이니 네 성격 탓이 아니니라.',
+   '목+':'벌여놓은 일이 늘 두엇은 되지. 나무가 우거진 사주는 가지치기가 평생 숙제이니라.',
+   '목-':'새로 벌이는 힘이 약해 남의 시작에 올라타는 편이지. 그건 흠이 아니라 네 사주의 전략이니라.',
+   '금+':'맺고 끊는 게 칼 같아 주변이 가끔 서늘해하느니라. 정이 없어서가 아니라 쇠가 많아서다.',
+   '금-':'마무리 직전에 손을 놓는 버릇이 있지 않느냐. 쇠가 모자라면 끝맺음이 헐거워지는 법이니라.',
+   '토+':'웬만해선 움직이지 않지. 고집이 센 게 아니라 산이 무거운 것이니라.',
+   '토-':'어딘가 붕 떠 있는 기분, 정착 못 하는 느낌이 자주 들 것이다. 땅이 목마른 사주의 흔한 그림이니라.'};
+  const habit=strong[1]>=3?HABIT[strong[0]+'+']:HABIT[weak[0]+'-'];
+  const gz=(s2,b2,lab)=>`<span class="gz"><i class="el-${STEM_EL[s2]}">${STEM_H[s2]}</i><i class="el-${BR_EL[b2]}">${BR_H[b2]}</i><em>${lab}</em></span>`;
+  let pills='';
+  if(saju.hs!==null)pills+=gz(saju.hs,saju.hb,'시');
+  pills+=gz(saju.ds,saju.db,'일')+gz(saju.ms,saju.mb,'월')+gz(saju.ys,saju.yb,'년');
+  const hookMon=rnd('hookm',9,12);
+  $('#scr-teaser').innerHTML=`
+   <div class="hr-orn tz" style="margin-top:20px; animation-delay:.1s">첫 점괘</div>
+   <div class="tz catwrap" style="display:flex; justify-content:center; animation-delay:.2s">${catSVG(120)}</div>
+   <div class="teaser-card tz" style="animation-delay:.45s">
+     <div class="tz-label">命式 <small>${user.name}의 명식</small></div>
+     <div class="minigz">${pills}</div>
+     <p class="tz-quote" style="text-align:center; margin-top:10px">${il}${BR[saju.db]}일주. <b>${strong[0]}</b> 기운이 넉넉하고 <b>${weak[0]}</b>이 목마른 명이로구나.</p>
+   </div>
+   <div class="teaser-card tz" style="animation-delay:1.2s">
+     <div class="tz-label">겉으로 보이는 너</div>
+     <p class="tz-quote">${OUT[il]}</p>
+   </div>
+   <div class="teaser-card tz" style="animation-delay:2.1s; border-color:rgba(224,85,63,.5)">
+     <div class="tz-label" style="color:#ff9d8b">허나 속은 다르지</div>
+     <p class="tz-quote">${INN[il]}<br><br>${habit}</p>
+   </div>
+   <p class="tz-hook tz" style="animation-delay:3.1s">어떠냐, 겉장만 넘겼는데 이 정도이니라.<br>올해 병오년, 네 명에는 ${hookMon}월에 열리는 문이 하나 보이는구나.<br>그 문이 재물인지 사람인지는… 안에서 마저 봐 주마.</p>
+   <button class="btn tz" style="animation-delay:3.5s" onclick="enterApp()">신당으로 들어가기</button>
+   <p class="tz" style="animation-delay:3.7s; text-align:center; font-size:11px; color:#565272">매일 아침, 선생의 새 점괘가 신당에 걸립니다</p>`;
   go('scr-teaser');
 }
 function enterApp(){go('scr-app');renderApp();recordVisit()}
@@ -727,7 +794,11 @@ const ONELINES=[
  '오늘 오후 {pk}시 무렵, 말이 씨가 되는 시간이니라. 중요한 말은 오전에 끝내 두거라.',
  '재물의 문이 살짝 열리는 날이다냥. 다만 남 좋은 일에 먼저 지갑 열지는 말거라.',
  '귀인이 서쪽에서 오느니라. 오늘 처음 보는 사람에게 유난히 친절해 보거라.',
- '오늘은 밀어붙이는 날이 아니라 다듬는 날이니라. 서두르면 두 번 일하게 되느니라.'
+ '오늘은 밀어붙이는 날이 아니라 다듬는 날이니라. 서두르면 두 번 일하게 되느니라.',
+ '오늘 네 입에서 나간 말이 사흘 뒤 문서가 되어 돌아오느니라. 좋은 말만 내보내거라.',
+ '작은 약속 하나가 큰 인연의 씨앗이 되는 날이다냥. 오늘 스치는 사람을 허투루 대하지 말거라.',
+ '오늘은 채우는 날이 아니라 비우는 날이니라. 덜어내야 들어올 자리가 생기느니라.',
+ '지갑보다 마음이 먼저 새기 쉬운 날이니, 저녁 무렵 감정 소비를 조심하거라.'
 ];
 function renderHome(){
   const score=rnd('score',58,94);
@@ -780,7 +851,10 @@ function renderBujeokRow(){
   }
   $('#bj-row').innerHTML=html;
   const n=stampStreak();
-  $('#bj-cap').innerHTML=n>=7?'<b>은부적</b>을 이룰 만큼 모였느니라. 장하다냥!':`오늘의 부적을 눌러 받거라. <b>은부적까지 ${7-n}일</b> 남았느니라.`;
+  const tk=store.get('tickets')||0;
+  $('#bj-cap').innerHTML=(n>0&&n%7===0?'<b>은부적</b>이 완성되었느니라!':`오늘의 부적을 눌러 받거라. <b>은부적까지 ${7-(n%7)}장</b>.`)
+   +` 부적 7장이 모이면 <b>은부적 1장</b>이 되어 서고의 유료 괘 하나를 공짜로 여느니라.`
+   +(tk>0?` <b style="color:#ff9d8b">보유 은부적 ${tk}장</b>`:'');
 }
 function stamp(el){
   if(el.classList.contains('got')){toast('이미 받은 부적이니라 🐾');return}
@@ -788,6 +862,10 @@ function stamp(el){
   const st=store.get('stamps')||{};st[el.dataset.k]=glyphFor(el.dataset.k);store.set('stamps',st);
   el.classList.add('got');el.querySelector('.glyph').classList.add('stamp-anim');
   const n=stampStreak();
+  if(n>0&&n%7===0){
+    const tk=(store.get('tickets')||0)+1;store.set('tickets',tk);
+    setTimeout(()=>toast('✨ 은부적 완성! 서고의 유료 괘 하나가 공짜로 열리느니라'),900);
+  }
   $('#bj-cap').innerHTML=n>=7?'<b>은부적</b>을 이뤘느니라. 장하다냥!':`오늘의 부적 <b>${glyphFor(el.dataset.k)}</b>을 받았느니라. <b>은부적까지 ${7-n}일!</b>`;
   toast('발묵 도장, 쾅. 부적을 받았느니라 ✨');
   renderMy();
@@ -899,7 +977,9 @@ function chipMain(t){
 const GENERIC=[
  `흠… 다 들었느니라. 네 일간이 {il}인 걸 생각하면, 그 고민은 남의 눈치가 팔 할이니라. 네 마음은 이미 답을 알고 있지 않으냐.`,
  `조급해 말거라. 네 사주 흐름상 지금은 씨 뿌리는 절기이지 거두는 절기가 아니니라. …그나저나 츄르는 안 가져왔느냐.`,
- `그 일은 {mon}월에 실마리가 풀리느니라. 그때까지는 몸을 낮추고 힘을 아끼거라. 고양이는 뛰기 전에 반드시 웅크리는 법이니라.`
+ `그 일은 {mon}월에 실마리가 풀리느니라. 그때까지는 몸을 낮추고 힘을 아끼거라. 고양이는 뛰기 전에 반드시 웅크리는 법이니라.`,
+ `허허, 그 고민은 참 {il} 일간답구나. 조급함은 운을 갉아먹는 쥐 같은 것이니, 오늘은 결정 말고 정리만 하거라.`,
+ `운이 나쁜 게 아니라 절기가 아직 안 온 것이니라. 감이 익으려면 서리도 맞아야 하는 법. 지금 겪는 일이 다 거름이다냥.`
 ];
 let genIdx=0;
 function genericReply(){
@@ -949,10 +1029,27 @@ function openBook(t){
    <div class="paywall">
      <p class="blur">하반기 재물운은 9월 말 문서운과 함께 크게 들어오며, 특히 계약·이직·이사 중 하나가 10월에 성사될 확률이 높다. 다만 화 기운 과다로 인한 구설수를 조심해야 하는데 그 시기는 정확히…</p>
      <div class="lock">🔒<b>이어지는 32쪽의 풀이</b>
-       <button class="btn" style="width:auto; padding:11px 22px; font-size:13px" onclick="toast('엽전이 부족하다냥… (프로토타입) 🐾')">엽전 300으로 열기</button>
-       <span style="font-size:11px; color:var(--gold)">신당 단골은 매월 1편 무료</span></div>
+       <button class="btn" style="width:auto; padding:11px 22px; font-size:13px" onclick="toast('엽전 상점은 곧 열리느니라 🐾')">엽전 300으로 열기</button>
+       ${(store.get('tickets')||0)>0?`<button class="btn ghost" style="width:auto; padding:10px 20px; font-size:13px" onclick="useTicket()">🧧 은부적으로 열기 (보유 ${store.get('tickets')}장)</button>`:''}
+       <span style="font-size:11px; color:var(--gold)">신당 단골은 매월 1편 무료 · 부적 7장 = 은부적 열람권</span></div>
    </div>`;
   $('#modal-bg').classList.add('on');
+}
+function useTicket(){
+  const tk=store.get('tickets')||0;
+  if(tk<1){toast('은부적이 없느니라. 부적 7장을 모으거라');return}
+  store.set('tickets',tk-1);
+  const strong=Object.entries(saju.cnt).sort((a,b)=>b[1]-a[1])[0];
+  const m1=rnd('ut1',9,11), m2=rnd('ut2',3,6);
+  document.querySelector('.paywall').innerHTML=`
+   <div style="font-family:var(--serif); font-size:14px; line-height:1.95; color:var(--ivory); word-break:keep-all">
+   은부적을 태워 겉장을 마저 열었느니라.<br><br>
+   "하반기의 핵심은 <b style='color:var(--gold)'>${m1}월</b>이니라. 문서와 도장이 얽힌 일, 계약이든 합격이든 이사든 형태는 달라도 네 이름이 종이에 오르는 일이 성사되는 그림이다. 다만 ${strong[0]} 기운이 넘치는 네 명은 이때 <b>말로 화를 부르기 쉬우니</b>, 결정은 빠르게 하되 발설은 늦게 하거라.<br><br>
+   재물은 ${m2}월과 ${m1}월 두 번 물이 들어오되, 첫 물은 저축하고 둘째 물에 움직여야 남는 장사이니라. 인연 쪽은… 올해는 새 인연보다 <b>돌아오는 인연</b>을 조심해야 하는 해다. 그 사람이 돌아온 이유가 그리움인지 아쉬움인지, 그건 상담에서 물어보거라."<br><br>
+   <span style="color:var(--mut); font-size:12px">— 2026 병오년 신년운세 요약장 · 전체 200쪽은 정식 출간 준비 중이니라</span>
+   </div>`;
+  toast('은부적 한 장을 태웠느니라 ✨');
+  renderMy();renderBujeokRow();
 }
 
 /* ═══════════ 택일 캘린더 ═══════════ */
@@ -1012,9 +1109,17 @@ function renderMy(){
   }
   $('#daeun').innerHTML=du;
   /* 부적첩 */
-  const owned=[['福','복부적'],['財','재물부적'],['緣','인연부적']];
-  $('#bjbook').innerHTML=owned.map(o=>`<div class="bb-item own"><span class="g">${o[0]}</span><span>${o[1]}</span></div>`).join('')
-   +Array.from({length:5},(_,i)=>`<div class="bb-item lock">🔒<span>${['은부적','금부적','도화부적','문서부적','수호부적'][i]}</span></div>`).join('');
+  const st=store.get('stamps')||{};
+  const glyphsGot=Object.values(st).slice(-3);
+  const tk=store.get('tickets')||0;
+  const base=[['福','복부적'],['財','재물부적'],['緣','인연부적']];
+  const ownedCnt=Math.min(Object.keys(st).length,3);
+  $('#bjbook').innerHTML=base.map((o,i)=>i<ownedCnt
+     ?`<div class="bb-item own"><span class="g">${o[0]}</span><span>${o[1]}</span></div>`
+     :`<div class="bb-item lock">🔒<span>${o[1]}</span></div>`).join('')
+   +Array.from({length:5},(_,i)=>`<div class="bb-item ${i===0&&tk>0?'own':'lock'}">${i===0&&tk>0?'<span class="g">銀</span>':'🔒'}<span>${['은부적','금부적','도화부적','문서부적','수호부적'][i]}</span></div>`).join('');
+  const cap=document.querySelector('#bjbook+p')||(()=>{const p=document.createElement('p');p.style.cssText='font-size:11.5px;color:var(--mut);margin-top:12px;line-height:1.7';$('#bjbook').after(p);return p})();
+  cap.innerHTML=`매일 출석해 부적을 모으거라. 부적 7장 = <b style="color:var(--gold)">은부적 1장</b>(유료 괘 무료 열람권). 현재 보유 <b style="color:#ff9d8b">${tk}장</b>.`;
 }
 
 /* 스플래시 카운터 살짝 움직이기 */
